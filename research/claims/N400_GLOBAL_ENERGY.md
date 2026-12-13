@@ -1,5 +1,38 @@
 # Claim: The N400 ERP Maps to Global Pre-k-WTA Energy in Assembly Calculus
 
+> **Status (2026-12-13): not supported as stated.** This file is the
+> February 2026 record and is kept unchanged below. Later measurements in
+> this repository, and two tables in this file, limit it:
+>
+> - **Not graded.** In the tables below, a high-related prime against an
+>   unrelated one gives d = -0.13, p = 0.85, and a medium-cloze completion
+>   against a low-cloze one gives d = -0.14, p = 0.83. The effect separates
+>   identical or same-category items from everything else. The sentence
+>   "nearly HALF the global energy" does not match its own table.
+> - **Narrow.** The parameter sweep shows the effect in 4 of 16 settings,
+>   only at k = 100 and p = 0.05.
+> - **Does not carry to the parser.** At sentence level on the full parser
+>   (10 seeds, 112 items per arm), the same energy ranks an unexpected word
+>   above an expected one with AUC 0.440 +/- 0.159 where chance is 0.5; the
+>   context-to-prediction pathway carries no next-word expectation
+>   ([note](../notes/language/n400_saturated_because_prediction_has_no_signal.md)).
+> - **The triple dissociation section is withdrawn.** Its "semantic
+>   violation" used an untrained noun, and its category-violation energy
+>   was read in VERB_CORE while the other two were read in NOUN_CORE, so
+>   that row compares areas. Later controls on the parser's P600 read-out
+>   (a drive-deficit statistic, not the Jaccard instability used below)
+>   found that it tracks which area a word lands in and not pathway
+>   learning
+>   ([0.7167](../notes/language/p600_the_honest_number_is_0717.md),
+>   [area identity](../notes/language/the_p600_is_area_identity_not_pathway_learning.md),
+>   [what it can support](../notes/language/what_the_p600_can_and_cannot_support.md)).
+> - The Cohen's d values are large because five seeds barely varied, not
+>   because the effect is large in any physiological sense.
+>
+> Nothing here was adopted into the register
+> ([../../docs/register.md](../../docs/register.md)). Treat it as a lead,
+> per [README.md](README.md).
+
 ## Claim Statement
 
 In the Assembly Calculus framework, the N400 event-related potential
