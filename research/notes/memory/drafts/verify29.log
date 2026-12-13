@@ -1,0 +1,23 @@
+(2000, 60, 0.5) beta=0.0427 (0.120 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.0453 (0.127 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.0479 (0.135 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.0508 (0.143 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.0538 (0.151 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.057 (0.160 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.0604 (0.170 theta): distinct [294.6679156520477, 438.80728278801564]
+(2000, 60, 0.5) beta=0.064 (0.180 theta): distinct [59.9746885302981, 506.7195544511224]
+(2000, 60, 0.5) beta=0.0678 (0.190 theta): distinct [8.0, 475.85815301817587]
+(2000, 60, 0.5) beta=0.0718 (0.202 theta): distinct [None, 453.16011455805756]
+(2000, 60, 0.5) beta=0.0761 (0.214 theta): distinct [None, 426.49258023013374]
+(2000, 60, 0.5) beta=0.0806 (0.226 theta): distinct [None, 408.79999267890366]
+(2000, 60, 0.5) beta=0.0854 (0.240 theta): distinct [None, 357.7466365025337]
+(2000, 60, 0.5) beta=0.0905 (0.254 theta): distinct [None, 327.5156994499776]
+(2000, 60, 0.5) beta=0.0959 (0.269 theta): distinct [None, 305.77610954839383]
+(2000, 60, 0.5) beta=0.1016 (0.285 theta): distinct [None, 284.5938957902293]
+(2000, 60, 0.5) beta=0.1076 (0.302 theta): distinct [None, 263.65470382951315]
+{
+ "record": "research/results/runs/memory.onset/onset-20261002-r3/results.json",
+ "seconds": 28.865330400003586,
+ "identical": true,
+ "differs": []
+}

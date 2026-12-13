@@ -1,0 +1,28 @@
+{
+ "runs": [
+  "research/results/runs/memory.write_rules/write-rules-20261003"
+ ],
+ "objects": [],
+ "logs": [
+  "research/results/logs/memory-write-rules-20261003.log"
+ ],
+ "errors": {},
+ "cleaned": [
+  "research/results/runs/memory.write_rules/write-rules-20261003",
+  "research/results/source-store/objects/17/17129b4f6050006d99386879bc5fbd0ddea1fccd4127ec7e783cda87b83b0139",
+  "research/results/source-store/objects/22/2213ef8390a2e1dd399bfd18be6101f4b412996d3b3eac982703930254cfe516",
+  "research/results/source-store/objects/22/22828a5a588ca9de1c6fb313f49b5e8f3a2b51def93e607d34167f75375c6e19",
+  "research/results/source-store/objects/32/3219baee9596ad1d99b51df86807999d5e28aad4f1bf2581e3692201b122386b",
+  "research/results/source-store/objects/47/47eff8dc80f8c25d4271b21683f36a732d7e63c9ddf14909b62775bdf55d8735",
+  "research/results/source-store/objects/48/485a8dda9f46316303beda14a3ea8e23df3313f2164665baa69b872321f3c1b0",
+  "research/results/source-store/objects/48/488c3f1a9acdfd7bab23c5602c729e2fe4896c36d1bc7d05a01827e23b7789a0",
+  "research/results/source-store/objects/51/519fa6b6e8a4012855b74fee7e6015cb73cee40d16ddd41d842098d6f7c955bd",
+  "research/results/source-store/objects/8e/8e66a593af4071d098061deb2e262ca6b3761cfcf2fee4746078d7e74fbb83a6",
+  "research/results/source-store/objects/c1/c1fc6ec7a258ed583ea26b179810a37a00c0e33c9fb11c9276c6782e8cd5178e",
+  "research/results/source-store/objects/cc/cc4c918a8a6e8e16677a7c3c48acb0c0ad7e09acc3f4a3d7bf367500c25725ea",
+  "research/results/source-store/objects/ce/ce9afff162021744d96e84d617aa77923f1f50f3598d3c98e62ffba8aae537d1",
+  "research/results/source-store/objects/ce/cebd0fd7f7448357c0057b101b5d5ba66bbc6fcfcc6f95e507dbe7dce3359242",
+  "research/results/source-store/objects/d6/d64e79b79a9bbc86e7ae4c67deaabedacfc675c450e699013942770983721e64",
+  "research/results/source-store/objects/ea/ea83dedbd7469a907c96b51de75179cf96e21af41334e5f6d3084d6872a4eb9a"
+ ]
+}

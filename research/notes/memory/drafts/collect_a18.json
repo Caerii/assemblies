@@ -1,0 +1,13 @@
+{
+ "runs": [
+  "research/results/runs/memory.onset/onset-20261002-r3"
+ ],
+ "objects": [
+  "0accaded91d24d87b889a60e47a52e84fecf458ab17c9294b7befb42fc0a167a",
+  "89d29969c956d9a6b7fe15ef71bd1512af48e58a469d30a5303d6eef7b418c76",
+  "8a20bea2983caafc8fa425e73ea0d1a9ea3de1fa6addb675ca2c51bcdc5f6679"
+ ],
+ "logs": [],
+ "errors": {},
+ "cleaned": []
+}

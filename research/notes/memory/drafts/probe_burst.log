@@ -1,0 +1,48 @@
+burst beta=0.06051 (0.17 theta): burst set / k  first 1.59  item 100 1.71  item 199 1.67
+burst beta=0.17796 (0.5 theta): burst set / k  first 0.86  item 100 1.10  item 199 1.15
+burst beta=0.53389 (1.5 theta): burst set / k  first 0.04  item 100 0.52  item 199 0.60
+round beta=0.06051 (0.17 theta)
+round beta=0.17796 (0.5 theta)
+round beta=0.53389 (1.5 theta)
+burst 0.100 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.119 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.141 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.168 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.200 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.238 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.283 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.336 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.400 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.476 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.566 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.673 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.800 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 0.951 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 1.131 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 1.345 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 1.600 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 1.903 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 2.263 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 2.691 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+burst 3.200 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+round 0.100 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+round 0.119 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+round 0.141 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+round 0.168 theta: capacity 409.3505592539421  window {'lower': 246.95772926983918, 'upper': 409.3505592539421, 'upper_censored': False, 'never': False, 'last_above': 384}
+round 0.200 theta: capacity 439.43663171195954  window {'lower': None, 'upper': 439.43663171195954, 'upper_censored': False, 'never': False, 'last_above': 384}
+round 0.238 theta: capacity 357.93876842354143  window {'lower': None, 'upper': 357.93876842354143, 'upper_censored': False, 'never': False, 'last_above': 256}
+round 0.283 theta: capacity 268.89601144557133  window {'lower': None, 'upper': 268.89601144557133, 'upper_censored': False, 'never': False, 'last_above': 256}
+round 0.336 theta: capacity 219.83453963674572  window {'lower': None, 'upper': 219.83453963674572, 'upper_censored': False, 'never': False, 'last_above': 192}
+round 0.400 theta: capacity 199.73293449485186  window {'lower': None, 'upper': 199.73293449485186, 'upper_censored': False, 'never': False, 'last_above': 192}
+round 0.476 theta: capacity 161.97817711873486  window {'lower': None, 'upper': 161.97817711873486, 'upper_censored': False, 'never': False, 'last_above': 128}
+round 0.566 theta: capacity 146.18238299629047  window {'lower': None, 'upper': 146.18238299629047, 'upper_censored': False, 'never': False, 'last_above': 128}
+round 0.673 theta: capacity 130.7609089043342  window {'lower': None, 'upper': 130.7609089043342, 'upper_censored': False, 'never': False, 'last_above': 128}
+round 0.800 theta: capacity 104.47633283623495  window {'lower': None, 'upper': 104.47633283623495, 'upper_censored': False, 'never': False, 'last_above': 96}
+round 0.951 theta: capacity 91.61213636001222  window {'lower': None, 'upper': 91.61213636001222, 'upper_censored': False, 'never': False, 'last_above': 64}
+round 1.131 theta: capacity 75.2690574415791  window {'lower': None, 'upper': 75.2690574415791, 'upper_censored': False, 'never': False, 'last_above': 64}
+round 1.345 theta: capacity 63.60945915893646  window {'lower': None, 'upper': 63.60945915893646, 'upper_censored': False, 'never': False, 'last_above': 48}
+round 1.600 theta: capacity 61.64297878349509  window {'lower': None, 'upper': 61.64297878349509, 'upper_censored': False, 'never': False, 'last_above': 48}
+round 1.903 theta: capacity 141.65528572164112  window {'lower': None, 'upper': 141.65528572164112, 'upper_censored': False, 'never': False, 'last_above': 128}
+round 2.263 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+round 2.691 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}
+round 3.200 theta: capacity 0.0  window {'lower': None, 'upper': None, 'upper_censored': False, 'never': True}

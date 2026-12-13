@@ -1,0 +1,36 @@
+{
+ "runs": [
+  "research/results/runs/memory.recovery/recovery-20261007"
+ ],
+ "objects": [
+  "0144103613b61354ba5e8f2e0d18ed62847c62ca4fd1e71801d0e841aa4c4cde",
+  "0ec62ad314d855171c01c23dab930cc902b1f57b9685df5eb81ef5561702d047",
+  "145acea372c6416fced47de3590b61c8997cdac04412629f5d008ebf04335b8e",
+  "434a1cfbf17478c8e030c772f3ea348c6da66af078a58ca110f7128f696a48ba",
+  "8094e5260e6c01606ca0c5126ed9ef5f8b48cabaea18f7a7f7aa6a48b7ff07c4",
+  "8a09feb99d8d1c0b6a2e904dc0d9a4bfdb5d976ba7ecd8208bb65cfc37935376",
+  "988bd83f6b8c338308e0d624cce3e739571f8fa78b1d17e029ea6e29ed5d448a",
+  "9b521ec882b21bba9c5a3388a578446d6aaa8db103b5b7179703bf9364be48a5",
+  "bfe7a47c7923a3217d6e5f6355ca934376bfa3a16c66705015712b65edb2f8cc",
+  "caf08a915e44ac4d4044294dddfd7c7b7951035b7cae009f996dd1966b9a2adf",
+  "db09221532804f280503de83558df5571d503661545d0aa342ec1a194ee5e3ff"
+ ],
+ "logs": [
+  "research/results/logs/memory-recovery-20261007.log"
+ ],
+ "errors": {},
+ "cleaned": [
+  "research/results/runs/memory.recovery/recovery-20261007",
+  "research/results/source-store/objects/01/0144103613b61354ba5e8f2e0d18ed62847c62ca4fd1e71801d0e841aa4c4cde",
+  "research/results/source-store/objects/0e/0ec62ad314d855171c01c23dab930cc902b1f57b9685df5eb81ef5561702d047",
+  "research/results/source-store/objects/14/145acea372c6416fced47de3590b61c8997cdac04412629f5d008ebf04335b8e",
+  "research/results/source-store/objects/43/434a1cfbf17478c8e030c772f3ea348c6da66af078a58ca110f7128f696a48ba",
+  "research/results/source-store/objects/80/8094e5260e6c01606ca0c5126ed9ef5f8b48cabaea18f7a7f7aa6a48b7ff07c4",
+  "research/results/source-store/objects/8a/8a09feb99d8d1c0b6a2e904dc0d9a4bfdb5d976ba7ecd8208bb65cfc37935376",
+  "research/results/source-store/objects/98/988bd83f6b8c338308e0d624cce3e739571f8fa78b1d17e029ea6e29ed5d448a",
+  "research/results/source-store/objects/9b/9b521ec882b21bba9c5a3388a578446d6aaa8db103b5b7179703bf9364be48a5",
+  "research/results/source-store/objects/bf/bfe7a47c7923a3217d6e5f6355ca934376bfa3a16c66705015712b65edb2f8cc",
+  "research/results/source-store/objects/ca/caf08a915e44ac4d4044294dddfd7c7b7951035b7cae009f996dd1966b9a2adf",
+  "research/results/source-store/objects/db/db09221532804f280503de83558df5571d503661545d0aa342ec1a194ee5e3ff"
+ ]
+}
