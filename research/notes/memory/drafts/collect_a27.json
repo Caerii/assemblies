@@ -1,0 +1,32 @@
+{
+ "runs": [
+  "research/results/runs/memory.sequence-length/sequence-length-20261006"
+ ],
+ "objects": [
+  "037a883f8f1ebf37d1b4a3bd012822dc8e359a3f28277d78fcfe4974fd68c6bb",
+  "03b2beca225593895b3214f03203b91e487037eacec4f27f368f6589201cf68f",
+  "240d158ac29545a90c82f43c67f5af719e984eae09608fea5e9f37380891a5fd",
+  "5a498bca816848d4e9cfb9942548b53fa5874bb77109d156cb400c661caff3ee",
+  "5f7141f61e03bc540bf2647fc9532a409ed5c80d4eb1e56a440b342d3d1c632d",
+  "8f7e42566507bf79576eed03249333524493cc00282d1414a0c588548598bd60",
+  "90f57281bc4a7eb4c4673654b7175ec245c2a9f438f7a7f6f5729a15d577ad2b",
+  "a96c0e3c3a10f3daf7ca7095c435c660a48ea722ecabf548df8bef3ff8e60d62",
+  "e297f93339b5f25f506f84fcbfc36c4002e535f280855020c3b6ad516986cc7f"
+ ],
+ "logs": [
+  "research/results/logs/memory-sequence-length-20261006.log"
+ ],
+ "errors": {},
+ "cleaned": [
+  "research/results/runs/memory.sequence-length/sequence-length-20261006",
+  "research/results/source-store/objects/03/037a883f8f1ebf37d1b4a3bd012822dc8e359a3f28277d78fcfe4974fd68c6bb",
+  "research/results/source-store/objects/03/03b2beca225593895b3214f03203b91e487037eacec4f27f368f6589201cf68f",
+  "research/results/source-store/objects/24/240d158ac29545a90c82f43c67f5af719e984eae09608fea5e9f37380891a5fd",
+  "research/results/source-store/objects/5a/5a498bca816848d4e9cfb9942548b53fa5874bb77109d156cb400c661caff3ee",
+  "research/results/source-store/objects/5f/5f7141f61e03bc540bf2647fc9532a409ed5c80d4eb1e56a440b342d3d1c632d",
+  "research/results/source-store/objects/8f/8f7e42566507bf79576eed03249333524493cc00282d1414a0c588548598bd60",
+  "research/results/source-store/objects/90/90f57281bc4a7eb4c4673654b7175ec245c2a9f438f7a7f6f5729a15d577ad2b",
+  "research/results/source-store/objects/a9/a96c0e3c3a10f3daf7ca7095c435c660a48ea722ecabf548df8bef3ff8e60d62",
+  "research/results/source-store/objects/e2/e297f93339b5f25f506f84fcbfc36c4002e535f280855020c3b6ad516986cc7f"
+ ]
+}

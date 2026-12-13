@@ -1,0 +1,30 @@
+{
+ "runs": [
+  "research/results/runs/memory.degree-law/degree-law-20261002"
+ ],
+ "objects": [
+  "3b81ef367b04ccec6eadaeea8e3381a7f343dffdf4aaad493278be11b9329102",
+  "410c6e424090d0c36d70e2cd98eb24c6c2011a26eefee62444bb0c14d8dccd2b",
+  "6df117e3bf26ae9e352ab8d4e44ae4a286395b11e4cf14fb88caadc4cb65e632",
+  "846fc77aa40c194e3cb63cb9ac26d6536f5a14f3c07cffef2fa4cfe451780aef",
+  "880bf819e2f934a38578c8ca3575765e139557fa81702c575d89f5ea77031f7c",
+  "9f4ad7698a33bce7c7f76113c341fb9883cd8c6eb516e1458638a6a89434ca91",
+  "cafed1a8800383df9737b75d358bc8152538fb99e0cd2abfbbbdd53b831ef403",
+  "dd1901faa1d9bb0f404fb07c91e3ecfaae5d218e1f9092d8e5620fd8ce699f13",
+  "f422f11d4f655e9541e367cd7dc4e3fbd48355310d04bedf0bf4283afdaf4459"
+ ],
+ "logs": [],
+ "errors": {},
+ "cleaned": [
+  "research/results/runs/memory.degree-law/degree-law-20261002",
+  "research/results/source-store/objects/3b/3b81ef367b04ccec6eadaeea8e3381a7f343dffdf4aaad493278be11b9329102",
+  "research/results/source-store/objects/41/410c6e424090d0c36d70e2cd98eb24c6c2011a26eefee62444bb0c14d8dccd2b",
+  "research/results/source-store/objects/6d/6df117e3bf26ae9e352ab8d4e44ae4a286395b11e4cf14fb88caadc4cb65e632",
+  "research/results/source-store/objects/84/846fc77aa40c194e3cb63cb9ac26d6536f5a14f3c07cffef2fa4cfe451780aef",
+  "research/results/source-store/objects/88/880bf819e2f934a38578c8ca3575765e139557fa81702c575d89f5ea77031f7c",
+  "research/results/source-store/objects/9f/9f4ad7698a33bce7c7f76113c341fb9883cd8c6eb516e1458638a6a89434ca91",
+  "research/results/source-store/objects/ca/cafed1a8800383df9737b75d358bc8152538fb99e0cd2abfbbbdd53b831ef403",
+  "research/results/source-store/objects/dd/dd1901faa1d9bb0f404fb07c91e3ecfaae5d218e1f9092d8e5620fd8ce699f13",
+  "research/results/source-store/objects/f4/f422f11d4f655e9541e367cd7dc4e3fbd48355310d04bedf0bf4283afdaf4459"
+ ]
+}

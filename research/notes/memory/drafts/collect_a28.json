@@ -1,0 +1,32 @@
+{
+ "runs": [
+  "research/results/runs/memory.tiling/tiling-20261006"
+ ],
+ "objects": [
+  "2fb1caaf2814070148794b467df65334760a99b778fafe3e12b22389a783b70e",
+  "42c768910612557e64af3a391c32b8e02ebbe3dec4be51ff21068c2f171b544c",
+  "4c3e7e2f850f850af1485af5e901840274ae7e940df7fe485f6bfdec84b2581b",
+  "6146120eaf7db67f155cd8f6f155531e5d598e6eb74c520df79f6469396e84f8",
+  "69d0bd3827351fa91447089bff7dc1ef711bf4217eff092851bd4537160bef34",
+  "7322f2993ad04be3ff55b794b61a7b854afb1977067cacefddb79e97d38ae911",
+  "9e1ba25655960348f236aae72412dabbdbf12ff65b2b09694381a8ea594c4475",
+  "d7b5af980d94633026ca259fdf95d745bbe3813fa69fb50a4122e511ef86af2c",
+  "f31df8a00968ee9b5e46a4c8bbbcdeaf8ad0a8acf63f3639ccf4637524d0a500"
+ ],
+ "logs": [
+  "research/results/logs/memory-tiling-20261006.log"
+ ],
+ "errors": {},
+ "cleaned": [
+  "research/results/runs/memory.tiling/tiling-20261006",
+  "research/results/source-store/objects/2f/2fb1caaf2814070148794b467df65334760a99b778fafe3e12b22389a783b70e",
+  "research/results/source-store/objects/42/42c768910612557e64af3a391c32b8e02ebbe3dec4be51ff21068c2f171b544c",
+  "research/results/source-store/objects/4c/4c3e7e2f850f850af1485af5e901840274ae7e940df7fe485f6bfdec84b2581b",
+  "research/results/source-store/objects/61/6146120eaf7db67f155cd8f6f155531e5d598e6eb74c520df79f6469396e84f8",
+  "research/results/source-store/objects/69/69d0bd3827351fa91447089bff7dc1ef711bf4217eff092851bd4537160bef34",
+  "research/results/source-store/objects/73/7322f2993ad04be3ff55b794b61a7b854afb1977067cacefddb79e97d38ae911",
+  "research/results/source-store/objects/9e/9e1ba25655960348f236aae72412dabbdbf12ff65b2b09694381a8ea594c4475",
+  "research/results/source-store/objects/d7/d7b5af980d94633026ca259fdf95d745bbe3813fa69fb50a4122e511ef86af2c",
+  "research/results/source-store/objects/f3/f31df8a00968ee9b5e46a4c8bbbcdeaf8ad0a8acf63f3639ccf4637524d0a500"
+ ]
+}

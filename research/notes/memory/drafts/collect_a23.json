@@ -1,0 +1,20 @@
+{
+ "runs": [
+  "research/results/runs/memory.recognition/recognition-20261003-a23"
+ ],
+ "objects": [
+  "1b2ae39cb177f021b3233a372c639da1a1db0fbe71933ffcc0b3b3b955f7a2d1",
+  "2627cfe4034b70e8e17930be14752837167f0e9cf741583af3155f7ea8b2ad73",
+  "7b76d2a43bb1796d57a94a3679202ec68b13768c6931c49da7e86738ab326db8",
+  "b232513f7c4ae8e50027be388672fc76a8b873b47468220d57da80af56701baa"
+ ],
+ "logs": [],
+ "errors": {},
+ "cleaned": [
+  "research/results/runs/memory.recognition/recognition-20261003-a23",
+  "research/results/source-store/objects/1b/1b2ae39cb177f021b3233a372c639da1a1db0fbe71933ffcc0b3b3b955f7a2d1",
+  "research/results/source-store/objects/26/2627cfe4034b70e8e17930be14752837167f0e9cf741583af3155f7ea8b2ad73",
+  "research/results/source-store/objects/7b/7b76d2a43bb1796d57a94a3679202ec68b13768c6931c49da7e86738ab326db8",
+  "research/results/source-store/objects/b2/b232513f7c4ae8e50027be388672fc76a8b873b47468220d57da80af56701baa"
+ ]
+}

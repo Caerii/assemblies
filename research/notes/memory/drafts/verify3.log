@@ -1,0 +1,26 @@
+...........                                                              [100%]
+11 passed in 10.39s
+(4000, 60, 0.5) beta=0.0372 c=2: distinct None, rank-1 None
+(4000, 60, 0.5) beta=0.0442 c=2: distinct None, rank-1 7038.272025046133
+(4000, 60, 0.5) beta=0.0526 c=3: distinct None, rank-1 5270.8434974868605
+(4000, 60, 0.5) beta=0.0625 c=3: distinct 1589.1200337029081, rank-1 None
+(4000, 60, 0.5) beta=0.0744 c=4: distinct 1388.3552330511477, rank-1 None
+(4000, 60, 0.5) beta=0.0884 c=5: distinct 1217.9865300885856, rank-1 None
+(4000, 60, 0.5) beta=0.1052 c=5: distinct 927.1074436037827, rank-1 None
+(4000, 60, 0.5) beta=0.1251 c=6: distinct 711.3765383292005, rank-1 None
+(4000, 60, 0.5) beta=0.1487 c=6: distinct 574.347012467533, rank-1 829.2361306120224
+(8000, 100, 0.05) beta=0.1307 c=4: distinct None, rank-1 1492.1526983587646
+(8000, 100, 0.05) beta=0.1554 c=4: distinct None, rank-1 1170.8282842389583
+(8000, 100, 0.05) beta=0.1848 c=5: distinct None, rank-1 877.3415451310185
+(8000, 100, 0.05) beta=0.2198 c=5: distinct 112.75564398146307, rank-1 None
+(8000, 100, 0.05) beta=0.2613 c=6: distinct 154.86658603195585, rank-1 None
+(8000, 100, 0.05) beta=0.3108 c=6: distinct 167.06847888041668, rank-1 None
+(8000, 100, 0.05) beta=0.3696 c=6: distinct 200.5696164872834, rank-1 231.64826317779628
+(8000, 100, 0.05) beta=0.4395 c=6: distinct 190.50871967713798, rank-1 204.72935601511062
+(8000, 100, 0.05) beta=0.5227 c=6: distinct 188.36275648150465, rank-1 199.08637638367537
+{
+ "record": "research/results/runs/memory.threshold-law/threshold-law-20261001/results.json",
+ "seconds": 36.613819699996384,
+ "identical": true,
+ "differs": []
+}
