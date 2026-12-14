@@ -134,20 +134,14 @@ class BrainProjection(BrainState):
 
         Core projection implementation. Builds input mappings from stimuli and areas, then delegates to the
         compute engine for all projection, winner selection, and plasticity.
+
+        The phases, in the order they must run (each is a method below):
+        resolve the inputs; validate the targets; sync the descriptors into the engines; project the
+        batchable targets in one launch and the rest one at a time; record what was observed; apply
+        mutual inhibition.
         """
         if verbose:
-            print(
-                f"project: stimuli={list(areas_by_stim)} "
-                f"areas={list(dst_areas_by_src_area)}",
-                flush=True,
-            )
-            if verbose == 2:
-                targets = set()
-                for destinations in areas_by_stim.values():
-                    targets.update(destinations)
-                for destinations in dst_areas_by_src_area.values():
-                    targets.update(destinations)
-                print(f"project: targets={sorted(targets)}", flush=True)
+            self._report_projection_request(areas_by_stim, dst_areas_by_src_area, verbose)
         external_drive = external_drive or {}
         stim_in, area_in = self._projection_inputs(
             areas_by_stim, dst_areas_by_src_area)
@@ -172,25 +166,86 @@ class BrainProjection(BrainState):
             list(stim_in.keys()) + list(area_in.keys()) + list(external_drive)
         )
         if external_drive:
-            from .numpy_engine import NumpyExplicitEngine
-            for name in external_drive:
-                if name not in self.areas:
-                    raise ValueError(f"Unknown external drive target {name!r}")
-                if self._inhibition is not None and not self._inhibition.area_open(name):
-                    raise ValueError(f"External drive target {name!r} is inhibited")
-                if not isinstance(self._engine_for(self.areas[name]), NumpyExplicitEngine):
-                    raise ValueError("External drive requires a dense explicit engine")
+            self._check_external_drive(external_drive)
 
         # Preflight every target before any projection in a batched probe.
         for name in to_update_area_names:
             self._engine_for(self.areas[name]).validate_probe_target(name)
 
-        # Sync source and held-target caps from public descriptors to engines.
-        # A held target must use the requested cap, not a stale backend cap.
-        # Source synchronization is needed for two reasons:
-        # 1. External code may set area.winners directly (pattern completion)
-        # 2. Cross-engine projections: an explicit area's winners must be
-        #    visible to the sparse engine when used as a source.
+        self._sync_source_winners(area_in, to_update_area_names)
+        self._sync_fixed_assemblies(to_update_area_names)
+
+        # Track activation scores for mutual inhibition
+        activation_scores = {}
+        pre_kwta = {}
+        pre_kwta_n = {}
+        record_activation = getattr(self, 'record_activation', False)
+
+        # Batched path: process multiple targets in one kernel launch
+        # (only for non-explicit areas on the main engine)
+        non_explicit = [n for n in to_update_area_names
+                        if not self.areas[n].explicit and n not in external_drive]
+        batched = non_explicit if len(non_explicit) > 1 else []
+        if batched:
+            self._project_batched(batched, stim_in, area_in, record_activation,
+                                  activation_scores, pre_kwta, pre_kwta_n)
+
+        # Sequential path: one target at a time
+        # List comprehension, not a set difference: preserves the deterministic
+        # order established above (a set difference would re-randomize it).
+        _batched = set(batched)
+        remaining = [n for n in to_update_area_names if n not in _batched]
+        for area_name in remaining:
+            self._project_one(area_name, stim_in, area_in, external_drive, record_activation,
+                              activation_scores, pre_kwta, pre_kwta_n)
+
+        # Total synaptic drive each target received, kept for the caller. This
+        # is the quantity area-level competition is decided on, so exposing it
+        # lets callers score a competition the same way the brain does.
+        self.last_activation_scores = dict(activation_scores)
+        if record_activation:
+            self.last_pre_kwta_totals = dict(pre_kwta)
+            self.last_pre_kwta_counts = dict(pre_kwta_n)
+
+        # Post-projection: apply mutual inhibition (area-level WTA)
+        if self._mutual_inhibition_groups:
+            self._apply_mutual_inhibition(activation_scores)
+
+    @staticmethod
+    def _report_projection_request(areas_by_stim, dst_areas_by_src_area, verbose):
+        """The verbose=1/2 trace of what is about to be projected."""
+        print(
+            f"project: stimuli={list(areas_by_stim)} "
+            f"areas={list(dst_areas_by_src_area)}",
+            flush=True,
+        )
+        if verbose == 2:
+            targets = set()
+            for destinations in areas_by_stim.values():
+                targets.update(destinations)
+            for destinations in dst_areas_by_src_area.values():
+                targets.update(destinations)
+            print(f"project: targets={sorted(targets)}", flush=True)
+
+    def _check_external_drive(self, external_drive):
+        """Every external-drive target must exist, be open, and live on a dense explicit engine."""
+        from .numpy_engine import NumpyExplicitEngine
+        for name in external_drive:
+            if name not in self.areas:
+                raise ValueError(f"Unknown external drive target {name!r}")
+            if self._inhibition is not None and not self._inhibition.area_open(name):
+                raise ValueError(f"External drive target {name!r} is inhibited")
+            if not isinstance(self._engine_for(self.areas[name]), NumpyExplicitEngine):
+                raise ValueError("External drive requires a dense explicit engine")
+
+    def _sync_source_winners(self, area_in, to_update_area_names):
+        """Sync source and held-target caps from public descriptors to engines.
+
+        A held target must use the requested cap, not a stale backend cap.
+        Source synchronization is needed for two reasons:
+        1. External code may set area.winners directly (pattern completion)
+        2. Cross-engine projections: an explicit area's winners must be
+           visible to the sparse engine when used as a source."""
         sync_areas = dict.fromkeys(
             [src for sources in area_in.values() for src in sources]
             + [name for name in to_update_area_names if self.areas[name].fixed_assembly]
@@ -208,7 +263,8 @@ class BrainProjection(BrainState):
             if self._explicit_engine is not None and area.explicit:
                 self._explicit_engine.set_winners(area_name, winners_arr)
 
-        # Sync fixed_assembly state from Area descriptors to engine
+    def _sync_fixed_assemblies(self, to_update_area_names):
+        """Sync fixed_assembly state from Area descriptors to engine."""
         for area_name in to_update_area_names:
             area = self.areas[area_name]
             engine = self._engine_for(area)
@@ -217,82 +273,64 @@ class BrainProjection(BrainState):
             elif not area.fixed_assembly and engine.is_fixed(area_name):
                 engine.unfix_assembly(area_name)
 
-        # Track activation scores for mutual inhibition
-        activation_scores = {}
-        pre_kwta = {}
-        pre_kwta_n = {}
+    @staticmethod
+    def _note_observation(area_name, result, record_activation, activation_scores, pre_kwta, pre_kwta_n):
+        """Record a result's total drive, and (when asked) its pre-k-WTA observation.
 
-        # Batched path: process multiple targets in one kernel launch
-        # (only for non-explicit areas on the main engine)
-        non_explicit = [n for n in to_update_area_names
-                        if not self.areas[n].explicit and n not in external_drive]
-        if len(non_explicit) > 1:
-            configs = [(name, stim_in[name], area_in[name])
-                       for name in non_explicit]
-            batch_results = self._engine.project_into_batch(
-                configs, plasticity_enabled=not self.disable_plasticity,
-                record_activation=getattr(self, 'record_activation', False))
-            for area_name, result in batch_results.items():
-                self._apply_result(area_name, result, stim_in, area_in)
-                activation_scores[area_name] = result.total_activation
-                if getattr(self, 'record_activation', False) and result.pre_kwta_count:
-                    pre_kwta[area_name] = float(result.pre_kwta_total or 0.0)
-                    pre_kwta_n[area_name] = int(result.pre_kwta_count)
+        Only a result that OBSERVED something is recorded. A result that
+        never summed its inputs (a fixed target, no inputs) carries
+        ProjectionResult's defaults, and writing those down manufactured
+        a total of 0.0 over ZERO candidates -- a malformed observation
+        where the contract says there is none (pre_kwta_observation ->
+        None)."""
+        activation_scores[area_name] = result.total_activation
+        if record_activation and result.pre_kwta_count:
+            pre_kwta[area_name] = float(result.pre_kwta_total or 0.0)
+            pre_kwta_n[area_name] = int(result.pre_kwta_count)
 
-        # Sequential path: one target at a time
-        # List comprehension, not a set difference: preserves the deterministic
-        # order established above (a set difference would re-randomize it).
-        _batched = set(non_explicit) if len(non_explicit) > 1 else ()
-        remaining = [n for n in to_update_area_names if n not in _batched]
-        for area_name in remaining:
-            engine = self._engine_for(self.areas[area_name])
-            eng_area_names = getattr(engine, "_areas", {})
-            from_area_list = [
-                a for a in area_in[area_name] if a in eng_area_names
-            ]
-            cross_sparse = [
-                a for a in area_in[area_name]
-                if a not in eng_area_names and not self.areas[a].explicit
-            ]
-            external_drive_vec = external_drive.get(area_name)
-            if external_drive_vec is None and cross_sparse and self.areas[area_name].explicit:
-                external_drive_vec = self._sparse_sources_drive_to_explicit(
-                    area_name, cross_sparse,
-                )
-            drive_kwargs = ({"external_drive": external_drive_vec}
-                            if external_drive_vec is not None else {})
-            result = engine.project_into(
-                area_name,
-                from_stimuli=stim_in[area_name],
-                from_areas=from_area_list,
-                plasticity_enabled=not self.disable_plasticity,
-                record_activation=getattr(self, 'record_activation', False),
-                **drive_kwargs,
+    def _project_batched(self, names, stim_in, area_in, record_activation,
+                         activation_scores, pre_kwta, pre_kwta_n):
+        """Project several main-engine targets in one launch."""
+        configs = [(name, stim_in[name], area_in[name]) for name in names]
+        batch_results = self._engine.project_into_batch(
+            configs, plasticity_enabled=not self.disable_plasticity,
+            record_activation=record_activation)
+        for area_name, result in batch_results.items():
+            self._apply_result(area_name, result, stim_in, area_in)
+            self._note_observation(area_name, result, record_activation,
+                                   activation_scores, pre_kwta, pre_kwta_n)
+
+    def _project_one(self, area_name, stim_in, area_in, external_drive, record_activation,
+                     activation_scores, pre_kwta, pre_kwta_n):
+        """Project one target on the engine that owns it."""
+        engine = self._engine_for(self.areas[area_name])
+        eng_area_names = getattr(engine, "_areas", {})
+        from_area_list = [
+            a for a in area_in[area_name] if a in eng_area_names
+        ]
+        cross_sparse = [
+            a for a in area_in[area_name]
+            if a not in eng_area_names and not self.areas[a].explicit
+        ]
+        external_drive_vec = external_drive.get(area_name)
+        if external_drive_vec is None and cross_sparse and self.areas[area_name].explicit:
+            external_drive_vec = self._sparse_sources_drive_to_explicit(
+                area_name, cross_sparse,
             )
-            self._apply_result(area_name, result, stim_in, area_in,
-                               had_external_drive=external_drive_vec is not None)
-            activation_scores[area_name] = result.total_activation
-            # Only a result that OBSERVED something is recorded. A result that
-            # never summed its inputs (a fixed target, no inputs) carries
-            # ProjectionResult's defaults, and writing those down manufactured
-            # a total of 0.0 over ZERO candidates -- a malformed observation
-            # where the contract says there is none (pre_kwta_observation ->
-            # None).
-            if getattr(self, 'record_activation', False) and result.pre_kwta_count:
-                pre_kwta[area_name] = float(result.pre_kwta_total or 0.0)
-                pre_kwta_n[area_name] = int(result.pre_kwta_count)
-
-        # Total synaptic drive each target received, kept for the caller. This
-        # is the quantity area-level competition is decided on, so exposing it
-        # lets callers score a competition the same way the brain does.
-        self.last_activation_scores = dict(activation_scores)
-        if getattr(self, 'record_activation', False):
-            self.last_pre_kwta_totals = dict(pre_kwta)
-            self.last_pre_kwta_counts = dict(pre_kwta_n)
-
-        # Post-projection: apply mutual inhibition (area-level WTA)
-        if self._mutual_inhibition_groups:
-            self._apply_mutual_inhibition(activation_scores)
+        drive_kwargs = ({"external_drive": external_drive_vec}
+                        if external_drive_vec is not None else {})
+        result = engine.project_into(
+            area_name,
+            from_stimuli=stim_in[area_name],
+            from_areas=from_area_list,
+            plasticity_enabled=not self.disable_plasticity,
+            record_activation=record_activation,
+            **drive_kwargs,
+        )
+        self._apply_result(area_name, result, stim_in, area_in,
+                           had_external_drive=external_drive_vec is not None)
+        self._note_observation(area_name, result, record_activation,
+                               activation_scores, pre_kwta, pre_kwta_n)
 
     def _apply_mutual_inhibition(self, activation_scores):
         """Suppress non-winning areas in mutual inhibition groups.
