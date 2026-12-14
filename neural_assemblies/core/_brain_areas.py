@@ -4,22 +4,21 @@ and input noise, clearing or resetting it, materializing it, normalizing its wei
 
 A mixin of Brain (brain.py), which owns the state these methods read."""
 
-import numpy as np
-
 from typing import List, Optional
 
-from .registration import validate_input_noise
+import numpy as np
 
+from .registration import validate_input_noise
 from ._homeostasis import (
     check_area_homeostasis,
     validate_lri_parameters,
     validate_refraction_strength,
 )
-
 from .activity import PopulationCounts, PreKwtaObservation
+from ._brain_state import BrainState
 
 
-class BrainAreas:
+class BrainAreas(BrainState):
     """Per-area state and controls (mixed into Brain)."""
 
     def population_counts(self, area_name: str) -> PopulationCounts:

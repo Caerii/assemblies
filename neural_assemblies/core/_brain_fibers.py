@@ -3,24 +3,20 @@ their connectivity, and their plasticity (per fiber, per rate, enabled or not).
 
 A mixin of Brain (brain.py), which owns the state these methods read."""
 
-import numpy as np
-
 from typing import Dict, List, Tuple
 
+import numpy as np
+
 from .backend import get_xp, to_cpu
-
 from .registration import validate_plasticity_rate
-
 from .index_spaces import validated_indices
-
 from .area import Area
-
 from .stimulus import Stimulus
-
 from .connectome import Connectome
+from ._brain_state import BrainState
 
 
-class BrainFibers:
+class BrainFibers(BrainState):
     """Connectomes, connectivity and plasticity of fibers (mixed into Brain)."""
 
     def set_fiber_plasticity(self, src: str, dst: str, enabled: bool) -> None:

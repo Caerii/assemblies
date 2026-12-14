@@ -2,18 +2,18 @@
 read_only (seeded, nothing written), temporary_plasticity.
 
 A mixin of Brain (brain.py), which owns the state these methods read."""
+
 import contextlib
-
-from copy import deepcopy
-
-from numbers import Integral
-
 import os
+from copy import deepcopy
+from numbers import Integral
 
 import numpy as np
 
+from ._brain_state import BrainState
 
-class BrainScopes:
+
+class BrainScopes(BrainState):
     """Context managers that bound what a block may change (mixed into Brain)."""
 
     @contextlib.contextmanager

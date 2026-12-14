@@ -3,24 +3,21 @@ mutual inhibition between targets, the results written back; several rounds (pro
 activation from outside (activate, activate_with_image).
 
 A mixin of Brain (brain.py), which owns the state these methods read."""
+
 import contextlib
+from collections import defaultdict
+from typing import Dict, List, Optional
 
 import numpy as np
 
-from typing import Dict, List, Optional
-
-from collections import defaultdict
-
 from .backend import get_xp, to_cpu
-
 from .registration import validate_round_count
-
 from .index_spaces import NeuronIds
-
 from .index_spaces import validated_indices
+from ._brain_state import BrainState
 
 
-class BrainProjection:
+class BrainProjection(BrainState):
     """Projection rounds and external activation (mixed into Brain)."""
 
     def project(

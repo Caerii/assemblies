@@ -26,15 +26,28 @@ Mathematical Foundation:
 - Statistical approximations enable scalable simulations
 """
 
-import contextlib
-from copy import deepcopy
-from numbers import Integral
-import os
-import numpy as np
-from typing import Any, Dict, List, Optional, Tuple, cast
-from collections import defaultdict
+from typing import Any, Dict, List, Optional, cast
 
-from .backend import get_xp, to_cpu, detect_best_engine
+import numpy as np
+
+from ..compute.image_activation import ImageActivationEngine
+from ..constants.default_params import DEFAULT_BETA, DEFAULT_P, DEFAULT_W_MAX
+from ._brain_areas import BrainAreas
+from ._brain_fibers import BrainFibers
+from ._brain_inhibition import BrainInhibition
+from ._brain_mixed import BrainMixedEngines
+from ._brain_projection import BrainProjection
+from ._brain_scopes import BrainScopes
+from ._homeostasis import (
+    HomeostasisConfig,
+    ScalingSpec,
+    check_area_homeostasis,
+    validate_homeostasis_capabilities,
+    validate_refraction_strength,
+)
+from .area import Area
+from .backend import detect_best_engine
+from .connectome import Connectome
 from .engine import (
     ComputeEngine,
     create_engine,
@@ -42,47 +55,20 @@ from .engine import (
     validate_deterministic_allocation,
     validate_engine_boolean_option,
 )
-from .registration import validate_round_count, validate_input_noise, validate_plasticity_rate, validate_area_registration, validate_stimulus_registration
-from .index_spaces import NeuronIds
-from ._homeostasis import (
-    HomeostasisConfig,
-    ScalingSpec,
-    check_area_homeostasis,
-    validate_homeostasis_capabilities,
-    validate_lri_parameters,
-    validate_refraction_strength,
-)
-from .index_spaces import CompactIdx, to_neuron_ids, validated_indices
-from .semantics import ModelSemantics, SampledRecurrencePolicy
-from .activity import PopulationCounts, PreKwtaObservation
 from .feedforward_inhibition import (
     FeedforwardInhibitionConfig,
     validate_feedforward_inhibition_capability,
 )
-from .projection_fidelity import validate_projection_fidelity_capability
 from .inhibition import InhibitionState
-
-from .area import Area
+from .projection_fidelity import validate_projection_fidelity_capability
+from .registration import (
+    validate_area_registration,
+    validate_input_noise,
+    validate_plasticity_rate,
+    validate_stimulus_registration,
+)
+from .semantics import ModelSemantics, SampledRecurrencePolicy
 from .stimulus import Stimulus
-from .connectome import Connectome, dense_connectome_or_new, is_dense_connectome
-
-# ImageActivationEngine is used by activate_with_image()
-try:
-    from ..compute.image_activation import ImageActivationEngine
-except ImportError:
-    from compute.image_activation import ImageActivationEngine
-
-try:
-    from ..constants.default_params import DEFAULT_P, DEFAULT_BETA, DEFAULT_W_MAX
-except ImportError:
-    # Fallback for when running as script
-    from constants.default_params import DEFAULT_P, DEFAULT_BETA, DEFAULT_W_MAX
-from ._brain_projection import BrainProjection
-from ._brain_scopes import BrainScopes
-from ._brain_areas import BrainAreas
-from ._brain_inhibition import BrainInhibition
-from ._brain_fibers import BrainFibers
-from ._brain_mixed import BrainMixedEngines
 
 
 class Brain(BrainProjection, BrainScopes, BrainAreas, BrainInhibition, BrainFibers, BrainMixedEngines):

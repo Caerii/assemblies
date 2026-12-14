@@ -3,18 +3,17 @@ of a source, sparse sources driving an explicit target, connectomes synchronized
 
 A mixin of Brain (brain.py), which owns the state these methods read."""
 
-import numpy as np
-
 from typing import List
 
+import numpy as np
+
 from .backend import get_xp, to_cpu
-
 from .index_spaces import CompactIdx, to_neuron_ids, validated_indices
-
 from .connectome import Connectome, dense_connectome_or_new, is_dense_connectome
+from ._brain_state import BrainState
 
 
-class BrainMixedEngines:
+class BrainMixedEngines(BrainState):
     """Cross-engine connectomes and drive (mixed into Brain)."""
 
     def _preserve_mixed_connectomes(self) -> None:

@@ -3,12 +3,13 @@ inhibition between areas that compete.
 
 A mixin of Brain (brain.py), which owns the state these methods read."""
 
+from collections import defaultdict
 from typing import List
 
-from collections import defaultdict
+from ._brain_state import BrainState
 
 
-class BrainInhibition:
+class BrainInhibition(BrainState):
     """Area and fiber inhibition, mutual inhibition (mixed into Brain)."""
 
     # ---- AC inhibition: areas and fibers, persistent, gating ---------------
