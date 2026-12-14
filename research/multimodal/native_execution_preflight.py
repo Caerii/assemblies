@@ -1,10 +1,12 @@
 """R1q: fail-closed preflight and numeric smoke for the CURRENT native Brain.
 
-Only run from a real checkout of research/multimodal-continual-assemblies.
-Preflight refuses PyPI wheels, an imported package outside that checkout,
-wrong branches and uncommitted edits in scientific modules.
+Run it from the checkout the experiment will import. Preflight refuses PyPI wheels, an
+imported package outside that checkout (a worktree otherwise imports the MAIN repository's
+package), a branch other than the one asked for, and uncommitted edits in scientific modules.
+It records the branch, commit and Brain source hash either way.
 
     python -m research.multimodal.native_execution_preflight --output /tmp/r1q.json
+    python -m research.multimodal.native_execution_preflight --expected-branch dev
 
 A successful preflight proves APIs and explicit synapse behavior execute. It
 DOES NOT prove compositional generalization, parity or native acceleration.
@@ -22,7 +24,9 @@ import sys
 
 import numpy as np
 
-EXPECTED_BRANCH = "research/multimodal-continual-assemblies"
+#: The branch these studies were written on. It was once the only branch the preflight accepted;
+#: it is now the name a caller can pass as `expected_branch` and the default of nothing.
+HISTORICAL_BRANCH = "research/multimodal-continual-assemblies"
 
 
 class NativePreflightError(RuntimeError):
@@ -41,14 +45,15 @@ def _git(root: Path, *args: str) -> str:
     return p.stdout.strip()
 
 
-def inspect_checkout(root: Path, *, require_clean: bool = True) -> dict:
+def inspect_checkout(root: Path, *, require_clean: bool = True,
+                     expected_branch: str | None = None) -> dict:
     root = root.resolve()
     actual_root = Path(_git(root, "rev-parse", "--show-toplevel")).resolve()
     if actual_root != root:
         raise NativePreflightError(f"root mismatch: {actual_root} != {root}")
     branch = _git(root, "branch", "--show-current")
-    if branch != EXPECTED_BRANCH:
-        raise NativePreflightError(f"wrong branch: {branch!r}")
+    if expected_branch is not None and branch != expected_branch:
+        raise NativePreflightError(f"wrong branch: {branch!r} (expected {expected_branch!r})")
     dirty = bool(_git(root, "status", "--porcelain", "--", "research/multimodal", "neural_assemblies"))
     if require_clean and dirty:
         raise NativePreflightError("research or native package contains uncommitted changes")
@@ -138,8 +143,10 @@ def numeric_smoke(seed: int = 37, n: int = 64, k: int = 8) -> dict:
     return output
 
 
-def run(root: Path, *, smoke: bool = True, require_clean: bool = True) -> dict:
-    provenance = inspect_checkout(root, require_clean=require_clean)
+def run(root: Path, *, smoke: bool = True, require_clean: bool = True,
+        expected_branch: str | None = None) -> dict:
+    provenance = inspect_checkout(root, require_clean=require_clean,
+                                  expected_branch=expected_branch)
     result = {"status": "native_api_smoke_only", "provenance": provenance,
               "smoke": numeric_smoke() if smoke else "not-executed",
               "claim_limits": [
@@ -156,10 +163,13 @@ def main() -> int:
     ap.add_argument("--output", type=Path)
     ap.add_argument("--no-smoke", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true")
+    ap.add_argument("--expected-branch", default=None,
+                    help="refuse any other branch (default: record it, do not enforce)")
     args = ap.parse_args()
     try:
         result = run(args.root, smoke=not args.no_smoke,
-                     require_clean=not args.allow_dirty)
+                     require_clean=not args.allow_dirty,
+                     expected_branch=args.expected_branch)
     except (NativePreflightError, ModuleNotFoundError, ImportError,
             AssertionError, ValueError) as exc:
         print(json.dumps({"status": "failed", "error_type": type(exc).__name__,

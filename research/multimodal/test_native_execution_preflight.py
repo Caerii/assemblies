@@ -7,15 +7,37 @@ import pytest
 
 from research.multimodal import native_execution_preflight as P
 
+BRANCH = P.HISTORICAL_BRANCH
 
-def test_missing_package_is_not_success(tmp_path, monkeypatch):
+
+@pytest.fixture
+def no_installed_package(monkeypatch):
+    """The cases below are about a package that is NOT importable from the checkout.
+
+    Whether `neural_assemblies` is already imported, or on sys.path through the real repository,
+    depends on what ran before and how pytest was launched; the preflight's answer must not.
+    """
+    import importlib
+    import sys
+    for name in [m for m in sys.modules if m == 'neural_assemblies' or m.startswith('neural_assemblies.')]:
+        monkeypatch.delitem(sys.modules, name)
+    monkeypatch.setattr(sys, 'path', [p for p in sys.path
+                                      if not (Path(p or '.') / 'neural_assemblies').is_dir()])
+    # An editable install (`pip install -e`) does not use sys.path: it adds a meta-path finder that
+    # maps the package to whatever checkout installed it, which may be another directory entirely.
+    monkeypatch.setattr(sys, 'meta_path', [f for f in sys.meta_path
+                                           if 'editable' not in (getattr(f, '__module__', '') + repr(f)).lower()])
+    importlib.invalidate_caches()
+
+
+def test_missing_package_is_not_success(tmp_path, monkeypatch, no_installed_package):
     root = tmp_path
     source = root / 'neural_assemblies/core/brain.py'
     source.parent.mkdir(parents=True)
     source.write_text('class Brain: pass\n')
     def git(_, *args):
         return {('rev-parse', '--show-toplevel'): str(root),
-                ('branch', '--show-current'): P.EXPECTED_BRANCH,
+                ('branch', '--show-current'): BRANCH,
                 ('status', '--porcelain', '--', 'research/multimodal', 'neural_assemblies'): '',
                 ('rev-parse', 'HEAD'): 'deadbeef'}[args]
     monkeypatch.setattr(P, '_git', git)
@@ -28,6 +50,19 @@ def test_wrong_branch_fails_before_import(tmp_path, monkeypatch):
         return str(tmp_path) if args == ('rev-parse', '--show-toplevel') else 'master'
     monkeypatch.setattr(P, '_git', git)
     with pytest.raises(P.NativePreflightError, match='wrong branch'):
+        P.inspect_checkout(tmp_path, expected_branch=BRANCH)
+
+
+def test_any_branch_is_recorded_when_none_is_demanded(tmp_path, monkeypatch, no_installed_package):
+    """No expected branch: the branch is not a reason to refuse, and the check moves on to the package."""
+    def git(_, *args):
+        return {('rev-parse', '--show-toplevel'): str(tmp_path),
+                ('branch', '--show-current'): 'dev',
+                ('status', '--porcelain', '--', 'research/multimodal', 'neural_assemblies'): ''}[args]
+    monkeypatch.setattr(P, '_git', git)
+    (tmp_path / 'neural_assemblies/core').mkdir(parents=True)
+    (tmp_path / 'neural_assemblies/core/brain.py').write_text('class Brain: pass\n')
+    with pytest.raises((ModuleNotFoundError, ImportError)):
         P.inspect_checkout(tmp_path)
 
 
@@ -36,14 +71,14 @@ def test_dirty_worktree_rejected(tmp_path, monkeypatch):
         if args == ('rev-parse', '--show-toplevel'):
             return str(tmp_path)
         if args == ('branch', '--show-current'):
-            return P.EXPECTED_BRANCH
+            return BRANCH
         return ' M neural_assemblies/core/brain.py'
     monkeypatch.setattr(P, '_git', git)
     with pytest.raises(P.NativePreflightError, match='uncommitted'):
         P.inspect_checkout(tmp_path)
 
 
-def test_valid_provenance_and_stale_package_rejected(tmp_path, monkeypatch):
+def test_valid_provenance_and_stale_package_rejected(tmp_path, monkeypatch, no_installed_package):
     source = tmp_path / 'neural_assemblies/core/brain.py'
     source.parent.mkdir(parents=True)
     source.write_text('class Brain: pass\n')
@@ -51,7 +86,7 @@ def test_valid_provenance_and_stale_package_rejected(tmp_path, monkeypatch):
         if args == ('rev-parse', '--show-toplevel'):
             return str(tmp_path)
         if args == ('branch', '--show-current'):
-            return P.EXPECTED_BRANCH
+            return BRANCH
         if args == ('rev-parse', 'HEAD'):
             return '1234'
         return ''
@@ -124,7 +159,7 @@ def test_traceable_native_checkout_and_dirty_override(tmp_path, monkeypatch):
         if args == ('rev-parse', '--show-toplevel'):
             return str(tmp_path)
         if args == ('branch', '--show-current'):
-            return P.EXPECTED_BRANCH
+            return BRANCH
         if args == ('rev-parse', 'HEAD'):
             return 'cafefeed'
         if args[0] == 'status':
