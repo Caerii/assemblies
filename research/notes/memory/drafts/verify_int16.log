@@ -2,7 +2,7 @@
 ================================== FAILURES ===================================
 _____ test_a_weak_write_counts_past_127_on_a_table_that_reaches_its_clip ______
 
-mod = <module 'na_fused_cuda_e321797b921b' from 'C:\\Users\\locke\\AppData\\Local\\torch_extensions\\torch_extensions\\Cache\\py312_cu130\\na_fused_cuda_e321797b921b\\na_fused_cuda_e321797b921b.pyd'>
+mod = <module 'na_fused_cuda_e321797b921b' from '<local>\\torch_extensions\\torch_extensions\\Cache\\py312_cu130\\na_fused_cuda_e321797b921b\\na_fused_cuda_e321797b921b.pyd'>
 
     def test_a_weak_write_counts_past_127_on_a_table_that_reaches_its_clip(mod):
         """Below rate ~0.024 the clip binds past count 127: the fiber widens to
