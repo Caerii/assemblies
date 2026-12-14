@@ -1,0 +1,30 @@
+{
+ "runs": [
+  "research/results/runs/aligner.word-capacity-regime/word-capacity-regime-p0025-20261002",
+  "research/results/runs/aligner.word-capacity-regime/word-capacity-regime-p005-20261002",
+  "research/results/runs/aligner.word-capacity-regime/word-capacity-regime-p01-20261002"
+ ],
+ "objects": [
+  "0171ef2d54cb84b42cac70d573db2ca1b0aad4da01b01fc54093585e0e59ff32",
+  "2122c372491d48c8b03ca55eff3d69550a148ae6d0c5c489ef44faceb83f86cb",
+  "30630edb97cb40c4ae8251e30509b27bde3d9f9b934d0e8b475d680f0a759f1b",
+  "5bcc1533754cb11c2b44ee503dcd0706ede46a253ab5a3999336616f3d5a838f",
+  "781c8e47a3b83caa7e59297df015b143de09c0ce5f2a0d68a417ebfea4634da2",
+  "c4bddf1d1b315824111aab264bf4a702c0757ffe683930d22e7d4a42451f5c5e",
+  "ea63953b2b1ec223d83b7a75e31a6313512d026a15df2fb42c021100d84ce339"
+ ],
+ "logs": [],
+ "errors": {},
+ "cleaned": [
+  "research/results/runs/aligner.word-capacity-regime/word-capacity-regime-p0025-20261002",
+  "research/results/source-store/objects/01/0171ef2d54cb84b42cac70d573db2ca1b0aad4da01b01fc54093585e0e59ff32",
+  "research/results/source-store/objects/21/2122c372491d48c8b03ca55eff3d69550a148ae6d0c5c489ef44faceb83f86cb",
+  "research/results/source-store/objects/30/30630edb97cb40c4ae8251e30509b27bde3d9f9b934d0e8b475d680f0a759f1b",
+  "research/results/source-store/objects/5b/5bcc1533754cb11c2b44ee503dcd0706ede46a253ab5a3999336616f3d5a838f",
+  "research/results/source-store/objects/78/781c8e47a3b83caa7e59297df015b143de09c0ce5f2a0d68a417ebfea4634da2",
+  "research/results/source-store/objects/c4/c4bddf1d1b315824111aab264bf4a702c0757ffe683930d22e7d4a42451f5c5e",
+  "research/results/source-store/objects/ea/ea63953b2b1ec223d83b7a75e31a6313512d026a15df2fb42c021100d84ce339",
+  "research/results/runs/aligner.word-capacity-regime/word-capacity-regime-p005-20261002",
+  "research/results/runs/aligner.word-capacity-regime/word-capacity-regime-p01-20261002"
+ ]
+}

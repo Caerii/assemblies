@@ -1,0 +1,6 @@
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [89s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [135s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [135s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [990s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [1224s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [1285s]

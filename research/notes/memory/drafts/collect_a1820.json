@@ -1,0 +1,30 @@
+{
+ "runs": [
+  "research/results/runs/memory.onset/onset-20261002-r3",
+  "research/results/runs/memory.regimes/regimes-20261002-r3"
+ ],
+ "objects": [],
+ "logs": [],
+ "errors": {},
+ "cleaned": [
+  "research/results/runs/memory.onset/onset-20261002-r3",
+  "research/results/source-store/objects/03/032c87297cebd885b7bf4b29ff8190a137aa4789de7839ee19e8e7d6042961af",
+  "research/results/source-store/objects/04/04a5d842a72cefe2336ecfe428fd43a5f4481891de0b954d7f9ede2277408bfc",
+  "research/results/source-store/objects/0a/0accaded91d24d87b889a60e47a52e84fecf458ab17c9294b7befb42fc0a167a",
+  "research/results/source-store/objects/1c/1ca76aeb72f630e08dd8e435387e468380829f7a9c310a4c25ba4791241c7aee",
+  "research/results/source-store/objects/26/26cfd980925d1334f6e0598ce50740e4f592bccc0fa31a8b341cf003d4c6af3b",
+  "research/results/source-store/objects/2e/2ee8269b938e788502b0bb8aee330b4f2dc1531a5d9ebcb9a2d2b7d286df1e59",
+  "research/results/source-store/objects/45/45c90bb1037d84288c392f3b26a5103bef971fc625455dc4bd4c5564f0e5982d",
+  "research/results/source-store/objects/62/62ad64c7c4c9e755bd256209ef183a2cb7df42a0160a67971c7052cfd5576889",
+  "research/results/source-store/objects/76/76bed4513895bcbe8009ce408643ae61a8b83104cd15385542deabe76e6e46d6",
+  "research/results/source-store/objects/87/870819eca320e063fe24e04b2f35e522744bded55c9db43391d9cdbdae8713b2",
+  "research/results/source-store/objects/89/89d29969c956d9a6b7fe15ef71bd1512af48e58a469d30a5303d6eef7b418c76",
+  "research/results/source-store/objects/8a/8a20bea2983caafc8fa425e73ea0d1a9ea3de1fa6addb675ca2c51bcdc5f6679",
+  "research/results/source-store/objects/8a/8aefb9c526792f51f4ad1313c5816faef44404ea067844627e65288e79818be8",
+  "research/results/source-store/objects/a3/a3d5937f8ce5cc4cce4f43bffaab7f155700b8355e2b97a5020dcba5152af5dd",
+  "research/results/source-store/objects/ae/aec017cf04d47771902458bf8b8952df26d0625032f76c822dff451aeaf87c22",
+  "research/results/source-store/objects/f0/f03b1f22728ba0ca7e9b45b5bec32d32b460b9c5afd0d82bcb878cf243ffd45d",
+  "research/results/source-store/objects/f8/f85ad464669af7483ce27cef665df48d2085a71d43afc9c5174f94374623dac4",
+  "research/results/runs/memory.regimes/regimes-20261002-r3"
+ ]
+}

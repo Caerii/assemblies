@@ -1,0 +1,142 @@
+........................................                                 [100%]
+============================== warnings summary ===============================
+neural_assemblies/tests/test_hashed_aligner_parity.py::test_hashed_aligner_reproduces_numpy_drive[csr]
+  C:\Github\assemblies\neural_assemblies\core\_pricing.py:308: RuntimeWarning: overflow encountered in scalar multiply
+    v = np.float32(v * g)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+40 passed, 1 warning in 26.12s
+(4000, 60, 0.5) beta=0.0372 c=2: distinct None, rank-1 None
+(4000, 60, 0.5) beta=0.0442 c=2: distinct None, rank-1 7038.272025046133
+(4000, 60, 0.5) beta=0.0526 c=3: distinct None, rank-1 5270.8434974868605
+(4000, 60, 0.5) beta=0.0625 c=3: distinct 1589.1200337029081, rank-1 None
+(4000, 60, 0.5) beta=0.0744 c=4: distinct 1388.3552330511477, rank-1 None
+(4000, 60, 0.5) beta=0.0884 c=5: distinct 1217.9865300885856, rank-1 None
+(4000, 60, 0.5) beta=0.1052 c=5: distinct 927.1074436037827, rank-1 None
+(4000, 60, 0.5) beta=0.1251 c=6: distinct 711.3765383292005, rank-1 None
+(4000, 60, 0.5) beta=0.1487 c=6: distinct 574.347012467533, rank-1 829.2361306120224
+(4000, 160, 0.5) beta=0.0271 c=3: distinct None, rank-1 2509.8720769319625
+(4000, 160, 0.5) beta=0.0322 c=4: distinct None, rank-1 2507.481833315024
+(4000, 160, 0.5) beta=0.0383 c=4: distinct 1016.7816330990582, rank-1 None
+(4000, 160, 0.5) beta=0.0455 c=5: distinct 911.9280256073483, rank-1 1253.7307011346554
+(4000, 160, 0.5) beta=0.0542 c=5: distinct 604.9191871700693, rank-1 687.7167398387928
+(4000, 160, 0.5) beta=0.0644 c=5: distinct 385.92939390276166, rank-1 443.0547065258439
+(4000, 160, 0.5) beta=0.0766 c=6: distinct 279.95681589108074, rank-1 299.8502956753438
+(4000, 160, 0.5) beta=0.0911 c=6: distinct 201.4300921769565, rank-1 224.0773488969927
+{
+ "record": "research/results/runs/memory.threshold-law/threshold-law-20261001/results.json",
+ "seconds": 33.76745089999167,
+ "identical": true,
+ "differs": []
+}
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [18s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [18s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [18s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [20s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [17s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [17s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [18s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [18s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [15s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [18s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [7s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [8s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [28s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [29s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [7s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [15s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [10s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [8s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [8s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [9s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [8s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [7s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [8s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [7s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [7s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [6s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [5s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [7s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [12s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 18432 steps  [11s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [21s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [5s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [5s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [5s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [5s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [5s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [7s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [5s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [5s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [4s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [4s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [18s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [3s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [3s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [6s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 9216 steps  [5s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [3s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 4608 steps  [2s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 2304 steps  [1s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 1152 steps  [1s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 36864 steps  [19s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    A n=1000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    B n=2000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+    C n=4000 k=50 s=50 FEAT 4000x100: 20 brains (V x seed) in one launch, 576 steps  [0s]
+p=0.025 beta=0.025: A 16.0 (20 censored), B 16.9 (19 censored), C 97.9 (0 censored)
+p=0.025 beta=0.05: A 16.0 (20 censored), B 95.6 (0 censored), C 295.8 (0 censored)
+p=0.025 beta=0.1: A 36.1 (3 censored), B 119.5 (0 censored), C 282.0 (0 censored)
+p=0.025 beta=0.2: A 72.2 (0 censored), B 153.9 (0 censored), C 304.0 (0 censored)
+p=0.025 beta=0.4: A 112.9 (0 censored), B 184.2 (0 censored), C 243.4 (0 censored)
+replayed word-capacity-synapses-p0025-20261001 in 140.9 s; identical: True

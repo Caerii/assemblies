@@ -3,7 +3,7 @@
   "entries": [
     {
       "id": "claim_n400_global_energy",
-      "status": "formalized_claim",
+      "status": "evidence_summary",
       "title": "The N400 ERP maps to global pre-k-WTA energy in Assembly Calculus",
       "category": "applications",
       "primary_artifact": "research/claims/N400_GLOBAL_ENERGY.md",
@@ -25,7 +25,7 @@
         "research/results/applications/n400_graded_20260217_180949.json",
         "research/results/applications/p600_syntactic_20260217_195815.json"
       ],
-      "notes": "Fully written claim document with evidence, limitations, and falsification criteria."
+      "notes": "Not supported as stated (2026-12-14). The February primitive-level priming effect holds only at k >= 100 and p >= 0.05 and is not graded; the parser-level energy gives AUC 0.440 on the semantic contrast. The triple-dissociation section is withdrawn. See the status note at the top of the claim file."
     },
     {
       "id": "evidence_projection_convergence",

@@ -13,10 +13,10 @@ These statements are supported by code and tests under `neural_assemblies/`.
 | Area | What the package can defend |
 |------|-----------------------------|
 | Core operations | Projection, reciprocal projection, association, merge, pattern completion, and separation are implemented and exercised by package tests. |
-| Sequences and inhibition | Sequence memorization, ordered recall, Long-Range Inhibition, refracted dynamics, and related recall behavior are implemented and test-covered. |
+| Sequences and inhibition | Sequence memorization, Long-Range Inhibition, and refracted dynamics are implemented and test-covered. `ordered_recall` exists in the API, but it advances zero steps and is suspended as a result; the refracted arc is the sequence mechanism that works ([reading map](../research/notes/README.md)). |
 | Automata helpers | FSM and PFA utilities exist, now backed by typed transitions and validation. They support finite-state experiments; they are not a full Turing-machine proof. |
 | Engines | CPU engines are package-tested. Optional GPU paths have parity or smoke tests where the environment supports them. |
-| Language modules | NEMO and emergent-parser tests cover narrow behaviors such as word-category separation, role binding, and word-order structure in controlled settings. |
+| Language modules | NEMO and emergent-parser tests cover narrow behaviors such as word-category separation and word-order structure in controlled settings. Role binding is not a defended claim: on the test parser the role readout's gap does not move when core-to-role learning is set to zero (0.978 against 0.983, [TODO.md](../TODO.md)). |
 
 Useful test files include `test_assembly_calculus.py`, `test_brain.py`,
 `test_engine_parity.py`, `test_sequences.py`, `test_lri.py`, `test_fsm.py`,
@@ -61,6 +61,12 @@ These belong in `research/` until they are narrowed and defended:
 
 - robust CIFAR-scale category formation
 - broad language-acquisition claims
+- the N400, P600, and ERP triple-dissociation readings: the February 2026
+  claim file carries a status note listing the controls they failed
+  ([N400_GLOBAL_ENERGY.md](../research/claims/N400_GLOBAL_ENERGY.md))
+- cross-linguistic role assignment: the read-out was repaired in July 2026,
+  and the earlier result files have not been re-run
+  ([claim_audit.md](claim_audit.md))
 - embodied multimodal grounding
 - world-model style action conditioning
 - neuromorphic or large-scale accelerator claims

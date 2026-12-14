@@ -1,0 +1,74 @@
+............F.......................................................     [100%]
+================================== FAILURES ===================================
+_____ test_a_weak_write_counts_past_127_on_a_table_that_reaches_its_clip ______
+
+mod = <module 'na_fused_cuda_e321797b921b' from '<local>\\torch_extensions\\torch_extensions\\Cache\\py312_cu130\\na_fused_cuda_e321797b921b\\na_fused_cuda_e321797b921b.pyd'>
+
+    def test_a_weak_write_counts_past_127_on_a_table_that_reaches_its_clip(mod):
+        """Below rate ~0.024 the clip binds past count 127: the fiber widens to
+        int16 and its chain table reaches the clip, so no count is mispriced."""
+        from neural_assemblies.core.torch_engine._hashed import clip_count
+        mem = _memory(0.005, _brains(), 0.5)
+        assert mem.fiber.count_dtype == "int16" and mem.fiber.MAX_COUNT == 32767
+        assert mem.fiber.tab.shape[-1] - 1 >= clip_count(0.005, 20.0) == 601
+        tab = mem.fiber.tab.cpu()
+>       assert tab[-1] == tab[-2] == torch.tensor(20.0)
+E       assert tensor(20.) == tensor(19.9359)
+
+neural_assemblies\tests\test_memory_throughput.py:199: AssertionError
+============================== warnings summary ===============================
+neural_assemblies/tests/test_fused_cuda.py::test_relative_pricing_survives_deep_counts
+  C:\Github\assemblies\neural_assemblies\core\_pricing.py:308: RuntimeWarning: overflow encountered in scalar multiply
+    v = np.float32(v * g)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED neural_assemblies/tests/test_memory_throughput.py::test_a_weak_write_counts_past_127_on_a_table_that_reaches_its_clip
+1 failed, 67 passed, 1 warning in 114.91s (0:01:54)
+(4000, 60, 0.5) beta=0.0372 c=2: distinct None, rank-1 None
+(4000, 60, 0.5) beta=0.0442 c=2: distinct None, rank-1 7038.272025046133
+(4000, 60, 0.5) beta=0.0526 c=3: distinct None, rank-1 5270.8434974868605
+(4000, 60, 0.5) beta=0.0625 c=3: distinct 1589.1200337029081, rank-1 None
+(4000, 60, 0.5) beta=0.0744 c=4: distinct 1388.3552330511477, rank-1 None
+(4000, 60, 0.5) beta=0.0884 c=5: distinct 1217.9865300885856, rank-1 None
+(4000, 60, 0.5) beta=0.1052 c=5: distinct 927.1074436037827, rank-1 None
+(4000, 60, 0.5) beta=0.1251 c=6: distinct 711.3765383292005, rank-1 None
+(4000, 60, 0.5) beta=0.1487 c=6: distinct 574.347012467533, rank-1 829.2361306120224
+(8000, 100, 0.05) beta=0.1307 c=4: distinct None, rank-1 1492.1526983587646
+(8000, 100, 0.05) beta=0.1554 c=4: distinct None, rank-1 1170.8282842389583
+(8000, 100, 0.05) beta=0.1848 c=5: distinct None, rank-1 877.3415451310185
+(8000, 100, 0.05) beta=0.2198 c=5: distinct 112.75564398146307, rank-1 None
+(8000, 100, 0.05) beta=0.2613 c=6: distinct 154.86658603195585, rank-1 None
+(8000, 100, 0.05) beta=0.3108 c=6: distinct 167.06847888041668, rank-1 None
+(8000, 100, 0.05) beta=0.3696 c=6: distinct 200.5696164872834, rank-1 231.64826317779628
+(8000, 100, 0.05) beta=0.4395 c=6: distinct 190.50871967713798, rank-1 204.72935601511062
+(8000, 100, 0.05) beta=0.5227 c=6: distinct 188.36275648150465, rank-1 199.08637638367537
+{
+ "record": "research/results/runs/memory.threshold-law/threshold-law-20261001/results.json",
+ "seconds": 32.039445300004445,
+ "identical": true,
+ "differs": []
+}
+(2000, 60, 0.5) beta=0.0427 (0.120 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.0453 (0.127 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.0479 (0.135 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.0508 (0.143 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.0538 (0.151 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.057 (0.160 theta): distinct [None, None]
+(2000, 60, 0.5) beta=0.0604 (0.170 theta): distinct [294.6679156520477, 438.80728278801564]
+(2000, 60, 0.5) beta=0.064 (0.180 theta): distinct [59.9746885302981, 506.7195544511224]
+(2000, 60, 0.5) beta=0.0678 (0.190 theta): distinct [8.0, 475.85815301817587]
+(2000, 60, 0.5) beta=0.0718 (0.202 theta): distinct [None, 453.16011455805756]
+(2000, 60, 0.5) beta=0.0761 (0.214 theta): distinct [None, 426.49258023013374]
+(2000, 60, 0.5) beta=0.0806 (0.226 theta): distinct [None, 408.79999267890366]
+(2000, 60, 0.5) beta=0.0854 (0.240 theta): distinct [None, 357.7466365025337]
+(2000, 60, 0.5) beta=0.0905 (0.254 theta): distinct [None, 327.5156994499776]
+(2000, 60, 0.5) beta=0.0959 (0.269 theta): distinct [None, 305.77610954839383]
+(2000, 60, 0.5) beta=0.1016 (0.285 theta): distinct [None, 284.5938957902293]
+(2000, 60, 0.5) beta=0.1076 (0.302 theta): distinct [None, 263.65470382951315]
+{
+ "record": "research/results/runs/memory.onset/onset-20261002-r3/results.json",
+ "seconds": 17.760417700046673,
+ "identical": true,
+ "differs": []
+}
