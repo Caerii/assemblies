@@ -104,6 +104,7 @@ jobs:
           neural_assemblies/tests/test_memory_repetition_reach.py
           neural_assemblies/tests/test_memory_robust_sleep.py
           neural_assemblies/tests/test_memory_setpoint_sleep.py
+          neural_assemblies/tests/test_memory_baselines.py
           neural_assemblies/tests/test_memory_fast.py
           neural_assemblies/tests/test_organ_packed_counts.py
           neural_assemblies/tests/test_memory_lib.py
