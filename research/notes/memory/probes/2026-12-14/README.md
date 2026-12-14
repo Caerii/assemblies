@@ -11,16 +11,16 @@ read by the SAME half cue and eight frozen k-WTA rounds, on iid random k-subsets
 
 | Probe | What it did | What it showed |
 |---|---|---|
-| `probe_baselines.py` | Willshaw (binary, with and without in-degree division), Amendment 9's `random` write (chain table, c counts), and one online delta pass at lr 0.25/0.5/1.0, rank-1 crossing, at (1000,30), (2000,60), (4000,60) | Willshaw falls through 0.5 near M of 0.6 to 0.7 of `(n/k)^2`; the chain write is non-monotone at low M (the known load window) and falls at about 0.9 `(n/k)^2`; the delta rule read 1.000 at 3 to 5 times `(n/k)^2` at every lr |
-| `probe_delta_ceiling.py` | the delta rule out to 64 `(n/k)^2`, a shuffled-rows control, post-hoc quantisation to 8/4/2/1 bits | delta rank-1 stayed 0.77 to 0.99 out to 71,111 items at n = 1000 (more than information in the weights allows); the shuffled control read 0 (so the reading was not noise), 1 bit read 0 |
+| `probe_baselines.py` | Willshaw (binary, with and without in-degree division), Amendment 9's `random` write (chain table, c counts), and one online delta pass at lr 0.25/0.5/1.0, rank-1 crossing, at (1000,30), (2000,60), (4000,60) | Willshaw's rank-1 falls through 0.5 between 0.45 and 0.8 of `(n/k)^2` (grid-limited; three cells); the chain write is non-monotone at low M (the known load window) and falls between 0.6 and 0.8 `(n/k)^2`; the delta rule read 1.000 at 3 to 5 times `(n/k)^2` at every lr |
+| `probe_delta_ceiling.py` | the delta rule out to 64 `(n/k)^2`, a shuffled-rows control, post-hoc quantisation to 8/4/2/1 bits | delta rank-1 stayed 0.77 to 0.99 out to 71,111 items at n = 1000 (64 `(n/k)^2`; implausible for the weights' information, which the next probe explains); the shuffled-rows control read 0, 1 bit read 0 |
 | `probe_delta_echo.py` | an UNTRAINED identity `W = I`, the delta rule with the diagonal of the presence graph removed, and a second reading: recovery of the UNCUED half of the item (chance k(k/2)/n/(k/2) = 0.030) | **rank-1 of the untrained identity is 1.000 at every M** (uncued recovery 0.013 to 0.021, i.e. chance). Delta with self-synapses learns the diagonal, so its rank-1 is the cue echoing back. Without the diagonal: uncued recovery 0.925 / 0.298 / 0.047 at M = 0.3 / 1 / 3 `(n/k)^2`, against Willshaw 0.811 / 0.032 / 0.036 |
 
 What this means for the registration (Amendment 56):
 
 1. **Rank-1 with the cue still in the readout cannot separate storage from echo**: any map that keeps its
    input alive identifies the item from the 15 cue neurons alone (15 of 30 against about 1 expected by
-   chance). The Amendment 9 instrument was not fooled because its weights are bounded and normalised, but
-   a rule with free-scale weights is. The registered reading is therefore **rank-1 by overlap with the
+   chance). The Amendment 9 write arms were not fooled in these probes (their rank-1 falls to 0 at high M); I did
+   not test why, and a rule with free-scale weights is. The registered reading is therefore **rank-1 by overlap with the
    UNCUED half only** (the cue's own neurons do not count), with the untrained identity as a measured floor
    arm that must read chance.
 2. Self-synapses are removed from the presence graph for every arm that is compared (the diagonal is the
