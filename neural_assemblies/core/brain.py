@@ -26,12 +26,13 @@ Mathematical Foundation:
 - Statistical approximations enable scalable simulations
 """
 
-from typing import Any, Dict, List, Optional, cast
+from typing import Dict, Optional, cast
 
 import numpy as np
 
 from ..compute.image_activation import ImageActivationEngine
 from ..constants.default_params import DEFAULT_BETA, DEFAULT_P, DEFAULT_W_MAX
+from . import _brain_admission as admission
 from ._brain_areas import BrainAreas
 from ._brain_fibers import BrainFibers
 from ._brain_inhibition import BrainInhibition
@@ -39,27 +40,15 @@ from ._brain_mixed import BrainMixedEngines
 from ._brain_projection import BrainProjection
 from ._brain_scopes import BrainScopes
 from ._homeostasis import (
-    HomeostasisConfig,
     ScalingSpec,
     check_area_homeostasis,
-    validate_homeostasis_capabilities,
     validate_refraction_strength,
 )
 from .area import Area
-from .backend import detect_best_engine
-from .connectome import Connectome
 from .engine import (
     ComputeEngine,
     create_engine,
-    engine_type,
-    validate_deterministic_allocation,
-    validate_engine_boolean_option,
 )
-from .feedforward_inhibition import (
-    FeedforwardInhibitionConfig,
-    validate_feedforward_inhibition_capability,
-)
-from .inhibition import InhibitionState
 from .projection_fidelity import validate_projection_fidelity_capability
 from .registration import (
     validate_area_registration,
@@ -179,131 +168,65 @@ class Brain(BrainProjection, BrainScopes, BrainAreas, BrainInhibition, BrainFibe
                    the selected engine and rejects any mismatch before area or
                    stimulus registration. The engine remains an explicit choice.
         """
-        sampled_policy = SampledRecurrencePolicy.normalize(
-            sampled_recurrence_policy
+        request = admission.admit_brain_request(
+            p=p, seed=seed, w_max=w_max, engine=engine,
+            deterministic=deterministic, gpu_sampling=gpu_sampling,
+            dense_drive=dense_drive, n_hint=n_hint,
+            projection_fidelity=projection_fidelity,
+            inhibitory_prob=inhibitory_prob, inhibitory_weight=inhibitory_weight,
+            synaptic_scaling=synaptic_scaling,
+            synaptic_scaling_deferred=synaptic_scaling_deferred,
+            norm_init=norm_init, sampled_recurrence_policy=sampled_recurrence_policy,
+            model_semantics=model_semantics,
         )
-        requested_semantics = (
-            None
-            if model_semantics is None
-            else ModelSemantics.normalize(model_semantics)
+        self._init_parameters_and_registries(
+            request, p=p, w_max=w_max, seed=seed,
+            save_size=save_size, save_winners=save_winners,
         )
-        if isinstance(engine, str) and engine == "auto":
-            engine = detect_best_engine(n_hint)
-        if not isinstance(engine, (str, ComputeEngine)):
-            raise TypeError(
-                "engine must be a string name or ComputeEngine instance, "
-                f"got {type(engine)}"
-            )
-        owner_type = engine_type(engine) if isinstance(engine, str) else type(engine)
-        deterministic = validate_deterministic_allocation(owner_type, deterministic)
-        if gpu_sampling is None:
-            gpu_sampling = (
-                bool(getattr(engine, "_gpu_sampling", True))
-                if isinstance(engine, ComputeEngine)
-                and owner_type.supports_gpu_sampling
-                else (True if owner_type.supports_gpu_sampling else None)
-            )
-        else:
-            gpu_sampling = validate_engine_boolean_option(
-                owner_type, "gpu_sampling", gpu_sampling,
-                "supports_gpu_sampling",
-            )
-        if dense_drive is None:
-            dense_drive = (
-                bool(getattr(engine, "dense_drive", False))
-                if isinstance(engine, ComputeEngine)
-                else False
-            )
-        else:
-            dense_drive = validate_engine_boolean_option(
-                owner_type, "dense_drive", dense_drive,
-                "supports_dense_drive",
-            )
-        projection_fidelity = validate_projection_fidelity_capability(
-            owner_type, projection_fidelity
-        )
-        supports_norm_init = bool(owner_type.supports_norm_init)
-        if norm_init is None:
-            norm_init = (
-                supports_norm_init
-                if isinstance(engine, str)
-                else HomeostasisConfig.from_engine(engine).norm_init
-            )
-        homeostasis = HomeostasisConfig(
-            norm_init, synaptic_scaling, synaptic_scaling_deferred
-        )
-        synaptic_scaling = homeostasis.synaptic_scaling
-        validate_homeostasis_capabilities(owner_type, homeostasis)
-        feedforward_inhibition = FeedforwardInhibitionConfig(
-            inhibitory_prob, inhibitory_weight
-        )
-        validate_feedforward_inhibition_capability(
-            owner_type, feedforward_inhibition
-        )
-        if isinstance(engine, ComputeEngine):
-            engine.validate_brain_identity(
-                p=p,
-                seed=seed,
-                w_max=w_max,
-                homeostasis=homeostasis,
-                feedforward_inhibition=feedforward_inhibition,
-                projection_fidelity=projection_fidelity,
-                deterministic=deterministic,
-                gpu_sampling=gpu_sampling,
-                dense_drive=dense_drive,
-            )
+        self._engine = self._adopt_or_create_engine(request, p=p, seed=seed, w_max=w_max)
+        self._record_effective_backend()
+        self._admit_engine_against_request(request)
+        self._init_state(request, seed=seed, recurrent_projection=recurrent_projection)
+
+    # ---- construction phases, in the order __init__ runs them ---------------------------------
+
+    def _init_parameters_and_registries(
+        self, request, *, p: float, w_max: float, seed: int,
+        save_size: bool, save_winners: bool,
+    ) -> None:
+        """The plain parameters, the empty registries and the seeded generators."""
         self.p = p
         self.w_max = w_max
         self.save_size = save_size
         self.save_winners = save_winners
-        self.deterministic = deterministic
-        self.gpu_sampling = gpu_sampling
-        self.dense_drive = dense_drive
-        self.areas: Dict[str, Area] = {}
-        self.stimuli: Dict[str, Stimulus] = {}
-        self.connectomes_by_stimulus: Dict[str, Dict[str, Connectome]] = {}
-        self.connectomes: Dict[str, Dict[str, Connectome]] = {}
+        self.deterministic = request.deterministic
+        self.gpu_sampling = request.gpu_sampling
+        self.dense_drive = request.dense_drive
+        self.areas = {}
+        self.stimuli = {}
+        self.connectomes_by_stimulus = {}
+        self.connectomes = {}
         self.rng = np.random.default_rng(seed)
         self._conn_rng_gen = np.random.default_rng(seed + 0x9E3779B9)
         self.disable_plasticity = False
         # Per-fiber plasticity override: (src, dst) -> enabled.  Missing keys default True.
-        self.plasticity_mask: dict[tuple[str, str], bool] = {}
+        self.plasticity_mask = {}
 
-        # Compute engine — required, defaults to auto-detected best backend
-        if isinstance(engine, str):
-            engine_kwargs: Dict[str, Any] = dict(
-                p=p, seed=seed, w_max=w_max, deterministic=deterministic,
-            )
-            # Admission above proves the selected engine implements this pair.
-            if feedforward_inhibition.enabled:
-                engine_kwargs.update(feedforward_inhibition.as_kwargs())
-            # Forward the VALUE: True means every target area (legacy);
-            # a collection of area names scopes scaling to those targets
-            # only (see NumpySparseEngine._normalize_area_columns).
-            if synaptic_scaling:
-                engine_kwargs["synaptic_scaling"] = synaptic_scaling
-                if synaptic_scaling_deferred:
-                    engine_kwargs["synaptic_scaling_deferred"] = True
-            # FORWARDED ONLY WHEN TRUE, so `numpy_explicit` -- whose
-            # constructor does not accept it -- is unaffected. The invariant
-            # that makes this safe: OMISSION MEANS FALSE, so every engine that
-            # accepts `norm_init` MUST default it to False. An engine that
-            # defaults to True silently upgrades `Brain(norm_init=False)` to
-            # the production substrate, which is invisible in every log and
-            # wrong in exactly the runs that pinned it off on purpose (paper
-            # parity). Pinned by `test_engine_norm_init_contract`.
-            if norm_init:
-                engine_kwargs["norm_init"] = True
-            if gpu_sampling is not None:
-                engine_kwargs["gpu_sampling"] = gpu_sampling
-            if dense_drive:
-                engine_kwargs["dense_drive"] = True
-            self._engine: ComputeEngine = create_engine(engine, **engine_kwargs)
-        else:
-            self._engine = engine
+    def _adopt_or_create_engine(
+        self, request, *, p: float, seed: int, w_max: float,
+    ) -> ComputeEngine:
+        """Compute engine -- required, defaults to auto-detected best backend.
 
-        # Record the effective backend policy. Deterministic Torch execution
-        # disables GPU sampling even when its request default was true.
+        `create_engine` is called HERE, from this module, because test_exact_engine_ladder patches
+        ``brain.create_engine`` to observe the arguments."""
+        if request.engine_is_name:
+            return create_engine(
+                request.engine, **admission.engine_kwargs(request, p=p, seed=seed, w_max=w_max))
+        return request.engine
+
+    def _record_effective_backend(self) -> None:
+        """Record the effective backend policy. Deterministic Torch execution
+        disables GPU sampling even when its request default was true."""
         self.gpu_sampling = (
             bool(self._engine._gpu_sampling)
             if self._engine.supports_gpu_sampling
@@ -315,66 +238,51 @@ class Brain(BrainProjection, BrainScopes, BrainAreas, BrainInhibition, BrainFibe
             else False
         )
 
+    def _admit_engine_against_request(self, request) -> None:
+        """Check the built or supplied engine against what the caller required of it."""
         actual_semantics = self._engine.describe_model_semantics()
-        if requested_semantics is not None:
-            mismatch = requested_semantics.mismatch(actual_semantics)
-            if mismatch:
-                details = ", ".join(
-                    f"{name}: requested {requested!r}, engine implements {actual!r}"
-                    for name, (requested, actual) in mismatch.items()
-                )
-                raise ValueError(f"model_semantics mismatch: {details}")
+        admission.check_semantics_match(request.requested_semantics, actual_semantics)
         self._model_semantics = actual_semantics
+        admission.configure_sampled_policy(
+            self._engine, supplied=not request.engine_is_name, policy=request.sampled_policy)
+        self._sampled_recurrence_policy = request.sampled_policy
+        self.feedforward_inhibition = request.feedforward_inhibition
 
-        if self._engine.supports_sampled_recurrence_policy:
-            if isinstance(engine, ComputeEngine):
-                actual_policy = getattr(
-                    self._engine,
-                    "sampled_recurrence_policy",
-                    SampledRecurrencePolicy.WARN,
-                )
-                if actual_policy is not sampled_policy:
-                    raise ValueError(
-                        "Brain sampled_recurrence_policy conflicts with supplied "
-                        "engine; pass matching policies"
-                    )
-            self._engine._configure_sampled_recurrence_policy(sampled_policy)
-        self._sampled_recurrence_policy = sampled_policy
-        self.feedforward_inhibition = feedforward_inhibition
+        self._engine.set_projection_fidelity(request.projection_fidelity)
 
-        self._engine.set_projection_fidelity(projection_fidelity)
-
+    def _init_state(self, request, *, seed: int, recurrent_projection: bool) -> None:
+        """Everything a Brain starts with that is not a parameter or an engine."""
         # Secondary engine for explicit areas (lazily created)
-        self._explicit_engine: Optional[ComputeEngine] = None
+        self._explicit_engine = None
         self._seed = seed
 
         # Inter-area inhibition groups for winner-take-all
-        self._mutual_inhibition_groups: List[List[str]] = []
+        self._mutual_inhibition_groups = []
         #: AC area/fiber inhibition. None until something is actually
         #: inhibited, so a Brain that never gates pays nothing for it.
-        self._inhibition: Optional[InhibitionState] = None
+        self._inhibition = None
         # One-time incoming-weight normalization (reference `norm_init`).
         # Legacy schedule inputs; see project_rounds's source-linked contract.
-        self.norm_init: bool = norm_init
-        self._synaptic_scaling: ScalingSpec = synaptic_scaling
-        self._synaptic_scaling_deferred: bool = synaptic_scaling_deferred
+        self.norm_init = request.norm_init
+        self._synaptic_scaling = request.synaptic_scaling
+        self._synaptic_scaling_deferred = request.synaptic_scaling_deferred
         # Select target self-recurrence in the legacy project_rounds schedule.
-        self.recurrent_projection: bool = recurrent_projection
+        self.recurrent_projection = recurrent_projection
         # Total synaptic drive per target from the most recent projection,
         # summed over the SELECTED winners.
-        self.last_activation_scores: Dict[str, float] = {}
+        self.last_activation_scores = {}
         # Opt-in: also record global pre-k-WTA energy (sum of all_inputs over
         # every neuron, before winner selection). Off by default because it
         # copies a length-n vector per projection.
-        self.record_activation: bool = False
-        self.last_pre_kwta_totals: Dict[str, float] = {}
+        self.record_activation = False
+        self.last_pre_kwta_totals = {}
         #: Candidates each total was summed over. A SUM WITHOUT ITS
         #: COUNT is not a measurement: every consumer wanting a
         #: per-candidate figure had to guess a divisor, and both of
         #: them guessed `area.w` -- the MATERIALISED count, which is
         #: not the candidate set. That guess sets the whole scale of
         #: the P600 (#104).
-        self.last_pre_kwta_counts: Dict[str, int] = {}
+        self.last_pre_kwta_counts = {}
 
         # Used by activate_with_image()
         self.image_activation_engine = ImageActivationEngine()
