@@ -7105,3 +7105,119 @@ cost. Learning raises dream contrast by 1.3-1.5%, close to the 2% margin, so
 the separation is not guaranteed; G7 failed as the risk stated, and the reading
 registered for it applies: a margin that grows as n/k falls is the measurement
 for a later amendment.
+
+## Amendment 56 (2026-12-14, before running): Willshaw and the delta rule, measured on the refracted memory's circuit
+
+Amendment 9 reads the memory's capacity against Willshaw's ln 2 (n/k)^2 as a
+formula and finds the refracted write storing 0.47 to 0.56 of the random
+write's. Neither a measured Willshaw write nor an error-correcting rule was
+ever put on the same circuit. Here three write rules and the refracted memory
+itself are read by one instrument, so that 'how much does the refracted memory
+store' has comparators and not only a formula. The rules: a binary clipped-OR
+Willshaw write; Amendment 9's chain-table write; and the delta rule of
+DeltaNet (Yang et al., NeurIPS 2024), S_t = S_{t-1}(I - b k k^T) + b v k^T
+with key and value the item, masked to present synapses.
+
+**Seen before registering.** Brains 900 to 902 (`probes/2026-12-14/`): rank-1
+on a half cue reads 1.000 for the UNTRAINED identity at every M, because it
+returns the cue and the cue's own neurons overlap their item; a delta rule
+with self-synapses learns the diagonal and reads 0.77 to 0.99 out to 64
+(n/k)^2 items. So this registration reads rank-1 by overlap with the UNCUED
+half only, shares ties, removes self-synapses from every arm, and keeps the
+identity as a floor arm. At (1000, 30), read that way: the identity 0.000
+everywhere; Willshaw 0.021 at M = 0.5 (n/k)^2; the delta rule at b = 0.5, one
+pass, 0.646 / 0.279 at 0.5 / 1.0 (n/k)^2, three passes 0.990 / 0.309; b = 0.1,
+0.25, 1.0, 1.5 were each worse at one or both, so b = 0.5 is fixed. This
+module's own `measure_cell` on brains 900 to 902 at the two registered cells
+(`probe_grid_check.py`), mean ceilings over the three brains. (3000, 60) [ln 2
+(n/k)^2 = 1733]: identity floor (reads 0.00 throughout), Willshaw 1531, chain
+223, delta one pass 3973, three passes 4310, delta at 4 bits 3682, refracted
+713, Willshaw on its own assemblies 2059, delta on them 1156. (4000, 100)
+[1109]: Willshaw 1450, chain 625, refracted 525, Willshaw on its own
+assemblies 1690, delta on them 821, and the three delta arms still at 0.88 to
+0.98 at the last checkpoint of the grid then used (3840 = 2.4 (n/k)^2), so
+their ceilings were not found. What those readings changed here: the grid
+reaches 4 (n/k)^2 at (3000, 60) and 12 at (4000, 100); B3 is a band of a
+factor of 2 around the formula, not a ceiling at it, since Willshaw read 0.88
+of the formula at one cell and 1.31 at the other; the ceiling is the first
+fall below 0.5 after the curve first reaches it, because the last-above rule
+moved with one lucky read in a gentle tail. The refracted / Willshaw ratio
+read 0.47 and 0.36 there (Amendment 9: 0.47 to 0.56 of the random write). No
+run has touched the cells below, and the refracted arm is re-measured here,
+not borrowed from Amendments 8 or 9.
+
+### Protocol
+
+`research/experiments/memory_baselines.py` (`python -m research.runner
+baselines`), subject seeds 1200 to 1219 (all new), one run from a worktree
+pinned at the commit registering this amendment. Cells (3000, 60, 0.5) (n/k =
+50, tau = 50); k p = 30.0 against 3 ln n = 24.0 and (4000, 100, 0.5) (n/k =
+40, tau = 40); k p = 50.0 against 3 ln n = 24.9. Per cell and brain: the
+refracted memory stores to the end of the cell's grid (4 (n/k)^2 items at
+(3000, 60), 12 at (4000, 100); Amendment 9's store, organ profile and stimuli)
+and is read from its count matrix at the grid's checkpoints, geometric from
+0.02 (n/k)^2; the same circuit's presence graph, with self-synapses removed,
+is read through Willshaw, chain, delta (1 and 3 passes, b = 0.5, key x /
+sqrt(k)), delta quantised to 4 bits, and the identity, on iid random
+k-subsets; Willshaw and one delta pass are also read on the refracted memory's
+own assemblies. Every arm uses the same cue (the first k/2 of the item), eight
+frozen k-WTA rounds, and the same 32 sampled items per checkpoint, with tied
+overlaps sharing the credit. The ceiling is the first fall below 0.5 (linear
+in log M) of each brain's own curve after it first reaches 0.5; a brain whose
+curve never reaches 0.5, or never falls below it again, is censored at that
+edge and counted.
+
+    python -m research.runner baselines \
+        --registration research/notes/memory/PREREG_refraction_memory.md \
+        --tag baselines-20261214 --seeds 1200 ... 1219
+
+### Bars
+
+Each bar holds at every cell. A mean over brains is judged by its 95%
+confidence bound (the lower bound for a floor, the upper for a ceiling), not
+by the bare mean.
+
+    B1  FLOOR. The untrained identity's rank-1 stays at or below 0.05 at every
+        checkpoint (the mean over brains, judged by its 95% upper bound).
+    B2  BRACKETED. For every arm but the floor the ceiling is found inside the
+        grid (neither censored low nor high) in at least 90% of brains.
+    B3  FORMULA. The measured Willshaw ceiling is within a factor of 2 of ln 2
+        (n/k)^2: the log2 of the ratio has a 95% lower bound at or above -1
+        and a 95% upper bound at or below 1.
+    B4  DELTA. One online pass of the delta rule stores at least 1.2x what the
+        Willshaw write stores: the log2 ratio has a 95% lower bound at or
+        above 0.2630.
+    B5  PASSES. Three passes store no less than one: the log2 ratio of the
+        delta rule's ceilings has a 95% lower bound at or above 0.
+    B6  REFRACTED. The refracted memory stores less than three passes of the
+        delta rule: the log2 ratio of ceilings has a 95% upper bound at or
+        below 0.
+
+Reported, not judged: per arm and cell the ceiling and its interval; each
+ceiling over (n/k)^2; the ratios refracted / Willshaw (on iid patterns and on
+its own assemblies), delta (4 bits) / delta (32 bits), and delta on the
+memory's own assemblies / refracted; the number of distinct weight levels per
+arm, and each ceiling per synapse-bit stored.
+
+### Risk, stated now
+
+B3 can fail if the formula is not even the right order for this circuit (it is
+0.88x at one probe cell and 1.31x at the other, so it is a loose band by
+design); B4 can fail if Willshaw, which is binary, is not far below an
+analogue rule; B6 can fail if the refracted memory's ceiling is not below an
+analogue rule's. The bits per synapse differ by orders of magnitude (1, about
+4, and 32): the bars compare ceilings, the reported lines compare them per
+bit.
+
+### Interpretation, stated now
+
+* If B1 fails, the instrument still lets a cue echo pass for storage and
+  nothing below is read.
+* If B4 and B6 hold, the refracted memory sits between the Willshaw write and
+  an analogue error-correcting rule on this circuit, and its ceiling is a
+  statement about a few-bit, one-pass, local rule, not about the circuit.
+* If B6 fails, the refracted write competes with an analogue rule at a few
+  bits and the Amendment 9 reading as 'half of random' understates it.
+* A failed bar is recorded as failed and not moved.
+
+The run is UNJUDGED until B1 to B6 are evaluated and recorded below.

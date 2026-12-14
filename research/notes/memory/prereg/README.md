@@ -61,3 +61,4 @@
 | [A53.md](A53.md) | 53: the lifecycle reaches the repetition edge | 2026-10-09 | 2026-10-09 |
 | [A54.md](A54.md) | 54: a sleep threshold one reference brain cannot move | 2026-10-09 | 2026-10-10 |
 | [A55.md](A55.md) | 55: a sleep gate fixed at birth | 2026-10-10 | 2026-10-10 |
+| [A56.md](A56.md) | 56: Willshaw and the delta rule, measured on the refracted memory's circuit | 2026-12-14 |  |
