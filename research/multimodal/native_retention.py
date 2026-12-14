@@ -19,6 +19,11 @@ import sys
 
 import numpy as np
 
+try:
+    from ._summary import across_seeds
+except ImportError:
+    from _summary import across_seeds
+
 
 @dataclass(frozen=True)
 class NativeConfig:
@@ -131,9 +136,7 @@ def run(cfg: NativeConfig):
             subset = [r for r in records if r["arm"] == arm and r["load"] == load]
             summary.append({
                 "arm": arm, "load": load, "seeds": len(subset),
-                **{metric: {"mean": float(np.mean([r[metric] for r in subset])),
-                            "min": float(np.min([r[metric] for r in subset])),
-                            "max": float(np.max([r[metric] for r in subset]))}
+                **{metric: across_seeds([r[metric] for r in subset], metric)
                    for metric in ("mean_overlap", "exact_recovery",
                                   "early_overlap", "early_exact")},
             })

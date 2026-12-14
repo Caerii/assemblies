@@ -195,6 +195,45 @@ _SEED_ADVICE = (
 #: statistic that carries its own interval. An interval over cells would be a
 #: claim about a population of operating points that was not sampled, which is
 #: the wrong claim; the cells are chosen, not drawn.
+#: JUSTIFICATION FOR THE 2026-12-14 BASELINE ADDITIONS (research/multimodal/).
+#: The multimodal branch's studies reduced per-seed rows with a bare mean, min
+#: and max. Those cross-seed sites were FIXED, not baselined, in
+#: retention_stream, native_retention, baseline_sweep, role_recombination,
+#: refraction_paired and robust_shift: they go through
+#: `research/multimodal/_summary.across_seeds`, which is `ensemble_from_values`
+#: (it refuses fewer than three seeds and adds the interval) and keeps the old
+#: keys.
+#:
+#: Two files are baselined for a different reason. `continual_twenty.py` (the
+#: stage summary over seeds) and `noncommutative_sweep.py` (the per-geometry
+#: summary over seeds) write a RECORDED format: `verify_twenty_evidence` and
+#: `verify_noncommutative` regenerate the study and compare it, in canonical
+#: JSON, with the archived evidence under research/multimodal/evidence/, and
+#: adding an interval key changed that output and failed both replays. The
+#: archive is the record, so the code that reproduces it stays byte-for-byte as
+#: it was; the interval over seeds for those results comes from the analysis
+#: layer, `analyze_twenty.py`'s paired seed-level bootstrap. Re-recording the
+#: evidence in the new format is a separate, registered step, not a refactor.
+#:
+#: What remains in the other files is a mean over ITEMS, ROLES or ROUNDS inside one seed,
+#: which forms that seed's value and is what `across_seeds` then takes the
+#: ensemble of:
+#:
+#:   continual_twenty.py, robust_shift.py     mean over the PROBE items of a role,
+#:                                             then over roles
+#:   unknown_drift.py                          the same, and `_mean` over the
+#:                                             values of one trial's rows
+#:   analyze_unknown_drift.py                  mean over rounds in a window, and
+#:                                             over the (seed, change-point)
+#:                                             CELLS of a profile, which the
+#:                                             record names as `cells`
+#:   native_retention.py, retention_stream.py  mean over stored ITEMS at a load
+#:   refraction_paired.py                      mean over recalled ITEMS
+#:   role_recombination.py                     mean over (item, role) PAIRS
+#:
+#: Wrapping those in an interval over seeds would put a confidence interval on a
+#: within-run average, which is the wrong claim. The scanner is the heuristic
+#: described above: any `np.mean` plus the token `seeds` in a file.
 _ENGINE_ADVICE = (
     "\n\n  `Brain(...)` without `engine=` silently selects `numpy_sparse`,"
     "\n  whose candidate sampler INVENTS drive for neurons that have not fired."

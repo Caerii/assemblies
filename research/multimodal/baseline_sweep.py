@@ -14,6 +14,11 @@ from pathlib import Path
 import numpy as np
 
 try:
+    from ._summary import across_seeds
+except ImportError:
+    from _summary import across_seeds
+
+try:
     from .zero_shot_gate import (
         Config, evaluate, ShiftRoleLearner, HebbianRoleMap,
         ExactPairMemory, CopyBaseline,
@@ -79,9 +84,7 @@ def run(spec: Sweep) -> dict:
             selected = [row for row in rows if (row["n"], row["k"], row["model"]) == (n, k, name)]
             summary.append({
                 "n": n, "k": k, "model": name, "seeds": len(selected),
-                **{field: {"mean": float(np.mean([r[field] for r in selected])),
-                           "min": float(np.min([r[field] for r in selected])),
-                           "max": float(np.max([r[field] for r in selected]))}
+                **{field: across_seeds([r[field] for r in selected], field)
                    for field in ("train_exact", "heldout_exact", "heldout_overlap",
                                  "heldout_strict_rank1")},
             })

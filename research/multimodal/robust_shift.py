@@ -10,6 +10,11 @@ import hashlib
 import json
 from pathlib import Path
 import numpy as np
+
+try:
+    from ._summary import across_seeds
+except ImportError:
+    from _summary import across_seeds
 from .continual_twenty import Protocol, ROLES, _cue, exact
 
 
@@ -150,11 +155,13 @@ def run(p: Protocol):
     for r in range(1, p.rounds + 1):
         for name in names:
             values = [t['rows'][r-1] for t in trials]
+            after = across_seeds([v['after'][name]['mean_exact'] for v in values], 'after')
+            old = (across_seeds([v['old_recall_after'][name]['mean_exact'] for v in values], 'old')
+                   if r > p.change_after else None)
             summary.append({'round': r, 'model': name,
-                            'mean_after_exact': float(np.mean([v['after'][name]['mean_exact'] for v in values])),
-                            'mean_old_retention_exact': (float(np.mean([
-                                v['old_recall_after'][name]['mean_exact'] for v in values]))
-                                if r > p.change_after else None)})
+                            'mean_after_exact': after['mean'],
+                            'ci_after_exact': after['ci'],
+                            'mean_old_retention_exact': old['mean'] if old else None})
     return {'status': 'synthetic_robust_policy_not_native_brain',
             'protocol': asdict(p), 'trials': trials, 'summary': summary,
             'limitations': [

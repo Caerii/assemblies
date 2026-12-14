@@ -17,6 +17,11 @@ import json
 from pathlib import Path
 import numpy as np
 
+try:
+    from ._summary import across_seeds
+except ImportError:
+    from _summary import across_seeds
+
 
 @dataclass(frozen=True)
 class Protocol:
@@ -207,19 +212,22 @@ def trial(seed: int, cfg: Protocol):
     }
 
 
+SUMMARY_KEYS = ("familiar_before_top1", "familiar_after_top1",
+                "heldout_after_one_binding_top1",
+                "heldout_after_one_binding_overlap", "old_retention_delta",
+                "familiar_after_expanded_top1", "candidate_expansion_penalty")
+
+
 def run(cfg: Protocol):
     cfg.validate()
     runs = [trial(seed, cfg) for seed in cfg.seeds]
     return {
         "status": "native_role_binding_one_shot_not_zero_shot",
         "config": asdict(cfg), "runs": runs,
-        "summary": {
-            key: float(np.mean([r[key] for r in runs]))
-            for key in ("familiar_before_top1", "familiar_after_top1",
-                        "heldout_after_one_binding_top1",
-                        "heldout_after_one_binding_overlap", "old_retention_delta",
-                        "familiar_after_expanded_top1", "candidate_expansion_penalty")
-        },
+        "summary": {key: across_seeds([r[key] for r in runs], key)["mean"]
+                    for key in SUMMARY_KEYS},
+        "summary_interval": {key: across_seeds([r[key] for r in runs], key)
+                             for key in SUMMARY_KEYS},
         "limitations": [
             "Held-out role/content pairs receive one binding exposure; this is NOT zero-shot.",
             "Lexical assemblies are pre-established using native project; no unseen nouns.",

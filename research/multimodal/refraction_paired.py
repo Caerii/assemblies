@@ -18,6 +18,11 @@ from dataclasses import asdict, dataclass
 
 import numpy as np
 
+try:
+    from ._summary import across_seeds
+except ImportError:
+    from _summary import across_seeds
+
 
 @dataclass(frozen=True)
 class PairedConfig:
@@ -136,11 +141,13 @@ def run(cfg: PairedConfig):
         "config": asdict(cfg), "rows": rows,
         "summary": [{
             "refracted": arm, "load": m,
-            "mean_masked_minus_net_rank1": float(np.mean([
-                r["paired_delta_rank1"] for r in rows
-                if r["refracted"] == arm and r["load"] == m])),
+            "mean_masked_minus_net_rank1": delta["mean"],
+            "ci_masked_minus_net_rank1": delta["ci"],
             "n_seeds": len(cfg.seeds),
-        } for arm in (False, True) for m in cfg.loads],
+        } for arm in (False, True) for m in cfg.loads
+            for delta in [across_seeds([
+                r["paired_delta_rank1"] for r in rows
+                if r["refracted"] == arm and r["load"] == m], "masked_minus_net_rank1")]],
         "limitations": [
             "This is paired cue recovery, not cross-modal binding.",
             "Uses explicit full materialization and internal engine projection.",

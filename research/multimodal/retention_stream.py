@@ -15,6 +15,11 @@ from pathlib import Path
 import numpy as np
 
 try:
+    from ._summary import across_seeds
+except ImportError:
+    from _summary import across_seeds
+
+try:
     from .multiplicative_reference import MultiplicativeFiber
 except ImportError:
     from multiplicative_reference import MultiplicativeFiber
@@ -110,11 +115,7 @@ def run(config: Config):
     for load in config.loads:
         rows = [row for row in observations if row["load"] == load]
         summary.append({"load": load, "seeds": len(rows), **{
-            key: {
-                "mean": float(np.mean([r[key] for r in rows])),
-                "min": float(np.min([r[key] for r in rows])),
-                "max": float(np.max([r[key] for r in rows])),
-            } for key in metrics
+            key: across_seeds([r[key] for r in rows], key) for key in metrics
         }})
     return {
         "status": "diagnostic_not_native_brain",
